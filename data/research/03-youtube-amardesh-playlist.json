@@ -1,0 +1,1042 @@
+[
+ {
+  "record_type": "youtube_video",
+  "title_original": "ভারত আবারও হাসিনা-লীগকে ক্ষমতায় বসানোর সর্বাত্মক চেষ্টা করবে | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-12-10",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "8:09",
+  "url_original": "https://www.youtube.com/watch?v=bOcKkBmGqzQ",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=bOcKkBmGqzQ",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-12-09T20:00:05-08:00; length 489s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "৭ নভেম্বরের মর্যাদা রক্ষায় উচ্চ আদালতে রিট করেছিলেন মাহমুদুর রহমান | Mahmudur Rahman | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-11-10",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "5:02",
+  "url_original": "https://www.youtube.com/watch?v=qwVAOg1Lhjw",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title suggests a news item ABOUT him; he may not appear. Check before approving or reject.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=qwVAOg1Lhjw",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-11-10T07:00:50-08:00; length 302s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "ব্রিটিশদের পাশাপাশি হিন্দুত্ববাদীদের সাথে লড়তে হয়েছে মুসলিমদের | Mahmudur Rahman |  Amar Desh",
+  "language": "bn",
+  "published_date": "2026-12-07",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "17:14",
+  "url_original": "https://www.youtube.com/watch?v=MEisQRrMPWo",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=MEisQRrMPWo",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-12-06T20:15:15-08:00; length 1034s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "বাঙালি মুসলমানদের আইডেন্টিটি ক্রাইসিস আজো চলছে: মাহমুদুর রহমান |  Mahmudur Rahman | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-12-06",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "43:31",
+  "url_original": "https://www.youtube.com/watch?v=ONyCsWNoYJs",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=ONyCsWNoYJs",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-12-06T02:49:18-08:00; length 2611s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "সেনাবাহিনীর বি/রুদ্ধে অবস্থান নিয়েছে দেশের সুশীল সমাজ: মাহমুদুর রহমান | Mahmudur Rahman | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-12-06",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "10:35",
+  "url_original": "https://www.youtube.com/watch?v=Fs48ghbwdQI",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=Fs48ghbwdQI",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-12-05T20:15:11-08:00; length 635s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "হাদি কালচারাল লড়াই বুঝতে পেরেছেন, বুঝাতে পেরেছেন | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-12-03",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "12:57",
+  "url_original": "https://www.youtube.com/watch?v=ygyV_HStRlM",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=ygyV_HStRlM",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-12-03T07:24:38-08:00; length 777s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "স্পিকার হাফিজ সাহস ও দেশপ্রেমের পরিচয় দিয়েছেন | Hafiz Uddin Ahmad |  Amar Desh",
+  "language": "bn",
+  "published_date": "2026-12-03",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "3:45",
+  "url_original": "https://www.youtube.com/watch?v=Iad5S_pHoz4",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=Iad5S_pHoz4",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-12-02T23:56:05-08:00; length 225s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "‘আনন্দের খবর ভারত এখন বিপদে আছে’ | Mahmudur Rahman | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-12-02",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "14:18",
+  "url_original": "https://www.youtube.com/watch?v=Kxaqd5GIPIU",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=Kxaqd5GIPIU",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-12-02T02:56:21-08:00; length 858s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "“ভারত ১০০ বছরেও হেজেমনি প্রতিষ্ঠা করতে পারবে কিনা সন্দেহ আছে” | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-12-01",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "21:36",
+  "url_original": "https://www.youtube.com/watch?v=3qtERjpUOII",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=3qtERjpUOII",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-11-30T20:00:11-08:00; length 1296s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "যে ভুলের কারণে জম্মু-কাশ্মির দখলে নিতে পারেনি পাকিস্তান | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-11-30",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "13:12",
+  "url_original": "https://www.youtube.com/watch?v=7mqKIlkb31g",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=7mqKIlkb31g",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-11-29T20:15:25-08:00; length 792s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "হেজেমনি মোকাবিলার চমৎকার উদাহরণ পাকিস্তান-ভারত | Mahmudur Rahman | INDIA | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-11-29",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "14:37",
+  "url_original": "https://www.youtube.com/watch?v=nj02iVAwq68",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=nj02iVAwq68",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-11-28T20:00:25-08:00; length 877s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "ভুটানের স্বাধীনতা আজো ভারতের কাছে গচ্ছিত: মাহমুদুর রহমান | Mahmudur Rahman | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-11-21",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "50:29",
+  "url_original": "https://www.youtube.com/watch?v=UuEcWJSRKpo",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=UuEcWJSRKpo",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-11-21T05:23:09-08:00; length 3029s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "ত্রয়োদশ জাতীয় সংসদ | চতুর্থ অধিবেশন | ১১ নভেম্বর ২০২৬",
+  "language": "bn",
+  "published_date": "2026-11-12",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Bangladesh Parliament - বাংলাদেশ জাতীয় সংসদ",
+  "account_type": "third_party",
+  "duration": "53:15",
+  "url_original": "https://www.youtube.com/watch?v=8CFEkSQT11s",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=8CFEkSQT11s",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Bangladesh Parliament - বাংলাদেশ জাতীয় সংসদ\" (UCyJPTg0QP6FqUkvOocf2Gtg); publishDate 2026-11-11T15:23:30-08:00; length 3195s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "বিএনপি-জামায়াতের নিষ্ক্রিয়তায় আ.লীগ আমলে বিচারিক হত্যাকাণ্ড ঘটেছে: মাহমুদুর রহমান | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-11-11",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "18:44",
+  "url_original": "https://www.youtube.com/watch?v=JRZxsNODB9I",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=JRZxsNODB9I",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-11-11T06:22:33-08:00; length 1124s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "জনগণ ও সেনাবাহিনীর ঐক্যই দেশের স্বাধীনতা রক্ষা করবে: মাহমুদুর রহমান | Mahmudur Rahman | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-11-11",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "8:37",
+  "url_original": "https://www.youtube.com/watch?v=iwCc5xkZrKY",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=iwCc5xkZrKY",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-11-11T04:15:02-08:00; length 517s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "৫ আগস্টের পর আওয়ামী স’ন্ত্রা’সী’দের ক্যান্টনমেন্টে আশ্রয় দেয়া ভুল ছিল: মাহমুদুর রহমান | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-11-11",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "9:58",
+  "url_original": "https://www.youtube.com/watch?v=7JwqUKt9_nQ",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=7JwqUKt9_nQ",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-11-11T00:48:08-08:00; length 598s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "ফ্যাসিবাদের ভূত নিম্ন আদালতের কাঁধে এখনও সওয়ার হয়ে আছে: মাহমুদুর রহমান | Mahmudur Rahman | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-11-10",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "3:01",
+  "url_original": "https://www.youtube.com/watch?v=7UgNk-q-Wxo",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=7UgNk-q-Wxo",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-11-09T20:15:25-08:00; length 181s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "বাংলাদেশের কত শতাংশ লোক ইন্ডিয়ান হেজিমনি পছন্দ করে না | Mahmudur Rahman | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-11-08",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "8:10",
+  "url_original": "https://www.youtube.com/watch?v=W7qbaIM9qNA",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=W7qbaIM9qNA",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-11-07T20:00:02-08:00; length 490s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "ইন্ডিয়া এতো শক্তিশালী হয়েও কেনো হেজিমনিক পাওয়ার হতে পারছে না | Mahmudur Rahman | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-11-07",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "32:48",
+  "url_original": "https://www.youtube.com/watch?v=RX5-wqMRyJM",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=RX5-wqMRyJM",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-11-07T05:28:17-08:00; length 1968s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "মুসলিমরা বাংলায় আসার আগে এখানকার জনগণের সাথে দাসসুলভ ব্যবহার করা হতো: মাহমুদুর রহমান | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-10-31",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "1:01:45",
+  "url_original": "https://www.youtube.com/watch?v=cEb4Iks1ZkI",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=cEb4Iks1ZkI",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-10-31T07:33:25-07:00; length 3705s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "আমার দেশ প্রেসের গেটে বো/মা নি'ক্ষেপ, এনইসি, জামায়াত ও এনসিপির নিন্দা | Mahmudur Rahman | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-10-26",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "4:54",
+  "url_original": "https://www.youtube.com/watch?v=KaLvxNofAlc",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title suggests a news item ABOUT him; he may not appear. Check before approving or reject.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=KaLvxNofAlc",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-10-26T03:40:03-07:00; length 294s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "একটা হতাশা নিয়ে হয়তো চলে যেতে হবে, উম্মাহর ইউনিটি আমি দেখে গেলাম না: মাহমুদুর রহমান | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-10-26",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "8:15",
+  "url_original": "https://www.youtube.com/watch?v=zI8vOWKWmGw",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=zI8vOWKWmGw",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-10-25T23:00:01-07:00; length 495s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "মন্তব্য প্রতিবেদন: চাঁ/দাবাজ-স/ন্ত্রা/সীদের নিয়ন্ত্রণে রাজনৈতিক সদিচ্ছাই যথেষ্ট | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-10-07",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "14:04",
+  "url_original": "https://www.youtube.com/watch?v=jgH3ACLqMrE",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=jgH3ACLqMrE",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-10-06T21:00:22-07:00; length 844s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "জুলাই বিপ্লবের সূত্রপাত হয়েছে শাপলা চত্বরে: মাহমুদুর রহমান | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-08-02",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "15:56",
+  "url_original": "https://www.youtube.com/watch?v=sQFpDFL7NQo",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=sQFpDFL7NQo",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-08-02T05:38:29-07:00; length 956s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "উচ্চশিক্ষা কি দলীয় প্রভাবমুক্ত করতে পেরেছি, প্রশ্ন সম্পাদক মাহমুদুর রহমানের | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-08-01",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "13:41",
+  "url_original": "https://www.youtube.com/watch?v=4RyXOvzpzt0",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=4RyXOvzpzt0",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-08-01T03:47:04-07:00; length 821s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "জুলাই আমরা ভুলব না, ভুলতে দেব না: মাহমুদুর রহমান | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-07-24",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "15:31",
+  "url_original": "https://www.youtube.com/watch?v=XzSaAf0Zvc0",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=XzSaAf0Zvc0",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-07-24T07:52:12-07:00; length 931s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "আমাদের জুলাইয়ের লড়াই শেষ হয়নি: মাহমুদুর রহমান | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-07-19",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "8:02",
+  "url_original": "https://www.youtube.com/watch?v=ZoVIZdqlfeo",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=ZoVIZdqlfeo",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-07-19T01:45:25-07:00; length 482s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "‘হিন্দুত্ববাদকে বুদ্ধিবৃত্তিকভাবে মোকাবিলা করতে হবে’ | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-07-18",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "35:38",
+  "url_original": "https://www.youtube.com/watch?v=gP5ZCjMfHsg",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=gP5ZCjMfHsg",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-07-18T05:59:41-07:00; length 2138s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "মন্তব্য প্রতিবেদন: ফ্যা সি বাদের গুপ্ত দোসরদের অকৃতজ্ঞতার মাত্রা স্তম্ভিত করে | Mahmudur Rahman | AD",
+  "language": "bn",
+  "published_date": "2026-07-08",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "11:41",
+  "url_original": "https://www.youtube.com/watch?v=JaLOVRPt9Fw",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=JaLOVRPt9Fw",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-07-07T21:00:13-07:00; length 701s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "’ক্ষমতার দ্বন্দ্বে অনৈক্য সৃষ্টি করে ফ্যাসিস্টদের ফেরার পথ করে দেবেন না’| Mahmudur Rahman | AmarDesh",
+  "language": "bn",
+  "published_date": "2026-06-30",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "24:26",
+  "url_original": "https://www.youtube.com/watch?v=vsLPE8GzgKY",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=vsLPE8GzgKY",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-06-30T05:56:21-07:00; length 1466s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "দু'র্নী'তি-স/ন্ত্রা/সের সঙ্গে আমার দেশ আপস করবে না: মাহমুদুর রহমান | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-06-27",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "5:24",
+  "url_original": "https://www.youtube.com/watch?v=Him9sY9X4Zc",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=Him9sY9X4Zc",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-06-27T04:11:46-07:00; length 324s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "শেখ মুজিবের সাথে হাসিনার পার্থক্য নাই: মাহমুদুর রহমান | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-06-16",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "12:26",
+  "url_original": "https://www.youtube.com/watch?v=0O458GnJaSs",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=0O458GnJaSs",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-06-16T00:00:53-07:00; length 746s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "যে ১০টি কাজ সফলাভাবে করেছেন ড. ইউনূস | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-03-06",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "5:04",
+  "url_original": "https://www.youtube.com/watch?v=WymwNEes17w",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=WymwNEes17w",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-03-05T19:47:27-08:00; length 304s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "মহামান্যের ‘হ্যান্ডলাররা’ বিপ্লবকে বি’ত’র্কি’ত করার বয়ান নির্মাণে নেমে পড়েছে| Amar Desh",
+  "language": "bn",
+  "published_date": "2026-03-05",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "5:45",
+  "url_original": "https://www.youtube.com/watch?v=C5UUtu2O-BQ",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=C5UUtu2O-BQ",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-03-05T01:43:30-08:00; length 345s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "ইউনূসের সাথে কী সম্পর্ক মাহমুদুর রহমানের | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-03-05",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "3:01",
+  "url_original": "https://www.youtube.com/watch?v=KxiZ_ATmaFo",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title suggests a news item ABOUT him; he may not appear. Check before approving or reject.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=KxiZ_ATmaFo",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-03-04T20:08:08-08:00; length 181s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "ভারতকে তোষণ করে ক্ষমতায় থাকতে চাইলে তরুণ প্রজন্ম বি/দ্রো/হ করবে: মাহমুদুর রহমান  | Amar Desh",
+  "language": "bn",
+  "published_date": "2026-01-17",
+  "date_precision": "day",
+  "role": "speaker",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "33:59",
+  "url_original": "https://www.youtube.com/watch?v=7X94UfVAmro",
+  "verification_status": "partially_verified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title on the official Amar Desh channel names Mahmudur Rahman as the speaker/subject. Confirm he appears before approving.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=7X94UfVAmro",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2026-01-17T00:17:34-08:00; length 2039s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "সম্ভাব্য বিপদের পরোয়া না করে আগের মতোই স্বাধীন সাংবাদিকতার চর্চা করে চলেছি | Amar Desh",
+  "language": "bn",
+  "published_date": "2025-12-22",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "12:57",
+  "url_original": "https://www.youtube.com/watch?v=GswC3eNq8Qw",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=GswC3eNq8Qw",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2025-12-21T20:24:34-08:00; length 777s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "’ইসরাইলের ’ইসরাইল’ হয়ে উঠতে পারার পেছনে প্রধান ভূমিকা মার্কিন যুক্তরাষ্ট্রের’ | Amar Desh",
+  "language": "bn",
+  "published_date": "2025-12-06",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "56:22",
+  "url_original": "https://www.youtube.com/watch?v=5C9G_lmzblY",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=5C9G_lmzblY",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2025-12-05T23:32:38-08:00; length 3382s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "মাহমুদুর রহমানকে কেন দেশ ছাড়তে বলেছিলেন খালেদা জিয়া| Amar Desh",
+  "language": "bn",
+  "published_date": "2025-12-04",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "6:27",
+  "url_original": "https://www.youtube.com/watch?v=r7-IjSwEtoU",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title suggests a news item ABOUT him; he may not appear. Check before approving or reject.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=r7-IjSwEtoU",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2025-12-03T22:13:53-08:00; length 387s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ },
+ {
+  "record_type": "youtube_video",
+  "title_original": "'মুরসি ইতিহাস থেকে আমরা শিক্ষা নিতে পারি'  | Amar Desh",
+  "language": "bn",
+  "published_date": "2025-11-22",
+  "date_precision": "day",
+  "role": "featured",
+  "outlet": "YouTube: Daily Amar Desh",
+  "account_type": "official_org",
+  "duration": "36:33",
+  "url_original": "https://www.youtube.com/watch?v=8TpLx0hCn4w",
+  "verification_status": "unverified",
+  "note": "Found in the \"মাহমুদুর রহমান\" playlist (https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt) on the Daily Amar Desh YouTube channel. Metadata (title, publish date, duration, channel) read from the YouTube watch page. Video content not watched; title does not name him; listed only because of the playlist/search. Check whether he appears.",
+  "sources": [
+   {
+    "url": "https://www.youtube.com/watch?v=8TpLx0hCn4w",
+    "kind": "original",
+    "evidence": "YouTube watch page: channel \"Daily Amar Desh\" (UCVBUCoStRou7DZtlTxmhAmQ); publishDate 2025-11-22T03:16:39-08:00; length 2193s."
+   },
+   {
+    "url": "https://www.youtube.com/playlist?list=PLcMgPSIqL6DrXa4Npbdhl4A847FKKo5nt",
+    "kind": "catalog",
+    "evidence": "Daily Amar Desh playlist titled \"মাহমুদুর রহমান\" (41 videos listed, 40 loaded on 2026-12-10)."
+   }
+  ]
+ }
+]

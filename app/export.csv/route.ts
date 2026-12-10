@@ -8,7 +8,8 @@ const COLS = ['id','record_type','title_original','title_en','language','publish
 
 const esc = (v: unknown) => {
   if (v === null || v === undefined) return '';
-  const s = v instanceof Date ? v.toISOString().slice(0, 10) : String(v);
+  let s = v instanceof Date ? v.toISOString().slice(0, 10) : String(v);
+  if (/^[=+\-@]/.test(s)) s = "'" + s; // stop spreadsheet formula injection
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 

@@ -1,0 +1,404 @@
+[
+ {
+  "record_type": "book",
+  "title_original": "হাসিনার ফ্যাসিবাদ",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "মহানগর পাবলিকেশন",
+  "publisher": "মহানগর পাবলিকেশন",
+  "isbn": "978-984-29066-0-2",
+  "edition": "১ম প্রকাশ, ২০২৫",
+  "page_count": 272,
+  "url_original": "https://www.rokomari.com/book/454726/hasinar-fascibad",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/454726/hasinar-fascibad",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) | মহানগর পাবলিকেশন\". Specification: Name: হাসিনার ফ্যাসিবাদ; Author: মাহমুদুর রহমান (সাংবাদিক); Edition: ১ম প্রকাশ, ২০২৫; ISBN: 978-984-29066-0-2; No of Page: 272; Language: বাংলা; Publisher: মহানগর পাবলিকেশন; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "জুলাই পরবর্তী রাজনীতি এবং একজন ওসমান হাদী",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "সৃজনী",
+  "publisher": "সৃজনী",
+  "isbn": "978-984-8383-82-7",
+  "edition": "১ম সংস্করণ, ২০২৬",
+  "page_count": 176,
+  "url_original": "https://www.rokomari.com/book/542319/july-poroborti-rajniti-ebong-ekjon-osman-hadi",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/542319/july-poroborti-rajniti-ebong-ekjon-osman-hadi",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) | সৃজনী\". Specification: Name: জুলাই পরবর্তী রাজনীতি এবং একজন ওসমান হাদী; Author: মাহমুদুর রহমান (সাংবাদিক); Edition: ১ম সংস্করণ, ২০২৬; ISBN: 978-984-8383-82-7; No of Page: 176; Language: বাংলা; Publisher: সৃজনী; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "নবরূপে বাকশাল",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "হাসি প্রকাশনী",
+  "publisher": "হাসি প্রকাশনী",
+  "isbn": "9848661646",
+  "edition": "৫ম মুদ্রণ, ২০১৫",
+  "page_count": 318,
+  "url_original": "https://www.rokomari.com/book/66761/noborupe-bakshal",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/66761/noborupe-bakshal",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) | হাসি প্রকাশনী\". Specification: Name: নবরূপে বাকশাল; Author: মাহমুদুর রহমান (সাংবাদিক); Edition: ৫ম মুদ্রণ, ২০১৫; ISBN: 9848661646; No of Page: 318; Language: বাংলা; Publisher: হাসি প্রকাশনী; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "জেল থেকে জেলে",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "অনন্যা",
+  "publisher": "অনন্যা",
+  "isbn": "9789849001881",
+  "edition": "৩য় মুদ্রণ, ২০১২",
+  "page_count": 398,
+  "url_original": "https://www.rokomari.com/book/11720/jel-thake-jele",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/11720/jel-thake-jele",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) | অনন্যা\". Specification: Name: জেল থেকে জেলে; Author: মাহমুদুর রহমান (সাংবাদিক); Edition: ৩য় মুদ্রণ, ২০১২; ISBN: 9789849001881; No of Page: 398; Language: বাংলা; Publisher: অনন্যা; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "কার মান কখন যায়",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "ইতি প্রকাশন",
+  "publisher": "ইতি প্রকাশন",
+  "isbn": "9789848974414",
+  "edition": "4th print 2020",
+  "page_count": 215,
+  "url_original": "https://www.rokomari.com/book/12653/kar-man-kakhon-zay",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/12653/kar-man-kakhon-zay",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) | ইতি প্রকাশন\". Specification: Name: কার মান কখন যায়; Author: মাহমুদুর রহমান (সাংবাদিক); Edition: 4th print 2020; ISBN: 9789848974414; No of Page: 215; Language: বাংলা; Publisher: ইতি প্রকাশন; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "দুর্নীতিমুক্ত দেশ : সমাজ চিন্তকদের ভাবনা",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "editor",
+  "outlet": "সৃজনী",
+  "publisher": "সৃজনী",
+  "isbn": "97898483833105",
+  "edition": "নতুন মুদ্রণ ২০২৪",
+  "page_count": 184,
+  "url_original": "https://www.rokomari.com/book/61880/durnitimukto-desh-somajchintokder-bhabna",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/61880/durnitimukto-desh-somajchintokder-bhabna",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) (সম্পাদক) | সৃজনী\". Specification: Name: দুর্নীতিমুক্ত দেশ : সমাজ চিন্তকদের ভাবনা; Edition: নতুন মুদ্রণ ২০২৪; ISBN: 97898483833105; No of Page: 184; Language: বাংলা; Publisher: সৃজনী; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed. ISBN shown on Rokomari has 14 digits and looks malformed; kept exactly as shown. Rokomari lists him as editor (সম্পাদক); flap text says it compiles essays from the 2012 Amar Desh 8th-anniversary special issue."
+ },
+ {
+  "record_type": "book",
+  "title_original": "গুমের জননী",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "সৃজনী",
+  "publisher": "সৃজনী",
+  "isbn": "9789849619062",
+  "edition": "১ম প্রকাশ, ২০২৫",
+  "page_count": 80,
+  "url_original": "https://www.rokomari.com/book/452973/gumer-jonany",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/452973/gumer-jonany",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) | সৃজনী\". Specification: Name: গুমের জননী; Author: মাহমুদুর রহমান (সাংবাদিক); Edition: ১ম প্রকাশ, ২০২৫; ISBN: 9789849619062; No of Page: 80; Language: বাংলা; Publisher: সৃজনী; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "আত্মপরিচয়ের বর্মে হেজিমনি মোকাবেলা",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "মহানগর পাবলিকেশন",
+  "publisher": "মহানগর পাবলিকেশন",
+  "isbn": "978-984-29066-4-0",
+  "edition": "১ম প্রকাশ, ২০২৬",
+  "page_count": 176,
+  "url_original": "https://www.rokomari.com/book/553841/attoporichoyer-borme-hegemony-mokabela",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/553841/attoporichoyer-borme-hegemony-mokabela",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) | মহানগর পাবলিকেশন\". Specification: Name: আত্মপরিচয়ের বর্মে হেজিমনি মোকাবেলা; Author: মাহমুদুর রহমান (সাংবাদিক); Edition: ১ম প্রকাশ, ২০২৬; ISBN: 978-984-29066-4-0; No of Page: 176; Language: বাংলা; Publisher: মহানগর পাবলিকেশন; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "Selected Editorial",
+  "language": "en",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "সৃজনী",
+  "publisher": "সৃজনী",
+  "isbn": "9789849619055",
+  "edition": "১ম প্রকাশ, ২০২৫",
+  "page_count": 168,
+  "url_original": "https://www.rokomari.com/book/452974/selected-editorial",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/452974/selected-editorial",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by Mahmudur Rahman (Journalist) | সৃজনী\". Specification: Name: Selected Editorial; Author: Mahmudur Rahman (Journalist); Edition: ১ম প্রকাশ, ২০২৫; ISBN: 9789849619055; No of Page: 168; Language: ইংরেজি; Publisher: সৃজনী; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "মুসলমানের মানবাধিকার থাকতে নেই",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "কাশবন প্রকাশন",
+  "publisher": "কাশবন প্রকাশন",
+  "isbn": "9789848907566",
+  "edition": "২য় সংস্করণ, ২০১৪",
+  "page_count": 208,
+  "url_original": "https://www.rokomari.com/book/78769/musolmaner-manobadhikar-thakte-nei",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/78769/musolmaner-manobadhikar-thakte-nei",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) | কাশবন প্রকাশন\". Specification: Name: মুসলমানের মানবাধিকার থাকতে নেই; Author: মাহমুদুর রহমান (সাংবাদিক); Edition: ২য় সংস্করণ, ২০১৪; ISBN: 9789848907566; No of Page: 208; Language: বাংলা; Publisher: কাশবন প্রকাশন; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "জয় আসলে ভারতের",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "ইতি প্রকাশন",
+  "publisher": "ইতি প্রকাশন",
+  "isbn": "9789848974520",
+  "edition": "৫ম মুদ্রণ, ২০২৪",
+  "page_count": 171,
+  "url_original": "https://www.rokomari.com/book/61875/joy-asole-varoter",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/61875/joy-asole-varoter",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) | ইতি প্রকাশন\". Specification: Name: জয় আসলে ভারতের; Author: মাহমুদুর রহমান (সাংবাদিক); Edition: ৫ম মুদ্রণ, ২০২৪; ISBN: 9789848974520; No of Page: 171; Language: বাংলা; Publisher: ইতি প্রকাশন; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "১/১১ থেকে ডিজিটাল",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "হাসি প্রকাশনী",
+  "publisher": "হাসি প্রকাশনী",
+  "isbn": "9848661654",
+  "edition": "৪র্থ মুদ্রণ, ২০১৪",
+  "page_count": 320,
+  "url_original": "https://www.rokomari.com/book/66760/1-11-theke-digital",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/66760/1-11-theke-digital",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) | হাসি প্রকাশনী\". Specification: Name: ১/১১ থেকে ডিজিটাল; Author: মাহমুদুর রহমান (সাংবাদিক); Edition: ৪র্থ মুদ্রণ, ২০১৪; ISBN: 9848661654; No of Page: 320; Language: বাংলা; Publisher: হাসি প্রকাশনী; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "গুমরাজ্যে প্রত্যাবর্তন",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "কাশবন প্রকাশন",
+  "publisher": "কাশবন প্রকাশন",
+  "url_original": "https://www.rokomari.com/book/61002/gumrajer-prortraborton",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/61002/gumrajer-prortraborton",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) | কাশবন প্রকাশন\". Specification: Name: গুমরাজ্যে প্রত্যাবর্তন; Author: মাহমুদুর রহমান (সাংবাদিক); Language: বাংলা; Publisher: কাশবন প্রকাশন; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "ফুলবাড়ীর রাজনীতি",
+  "language": "bn",
+  "date_precision": "unknown",
+  "role": "author",
+  "outlet": "কাশবন প্রকাশন",
+  "publisher": "কাশবন প্রকাশন",
+  "isbn": "9789848907382",
+  "edition": "৩য় সংস্করণ, ২০১২",
+  "page_count": 40,
+  "url_original": "https://www.rokomari.com/book/13351/fubarir-rajniti",
+  "verification_status": "partially_verified",
+  "sources": [
+   {
+    "url": "https://www.rokomari.com/book/13351/fubarir-rajniti",
+    "kind": "catalog",
+    "evidence": "Rokomari listing: \"by মাহমুদুর রহমান (সাংবাদিক) | কাশবন প্রকাশন\". Specification: Name: ফুলবাড়ীর রাজনীতি; Author: মাহমুদুর রহমান (সাংবাদিক); Edition: ৩য় সংস্করণ, ২০১২; ISBN: 9789848907382; No of Page: 40; Language: বাংলা; Publisher: কাশবন প্রকাশন; Country: বাংলাদেশ"
+   },
+   {
+    "url": "https://www.rokomari.com/book/author/5442/mahmudur-rahman-journalist",
+    "kind": "catalog",
+    "evidence": "Rokomari author page \"মাহমুদুর রহমান (সাংবাদিক)\" whose bio identifies him as acting editor of Daily Amar Desh, born 6 July 1953 in Gendaria, former BOI executive chairman and energy adviser."
+   }
+  ],
+  "note": "Bibliographic data from a retail catalogue (Rokomari), not the publisher. Edition field shows the printing listed there, not the first publication year; first publication date not yet confirmed."
+ },
+ {
+  "record_type": "book",
+  "title_original": "The Political History of Muslim Bengal: An Unfinished Battle of Faith",
+  "language": "en",
+  "published_date": "2019-01-01",
+  "date_precision": "year",
+  "role": "author",
+  "outlet": "Cambridge Scholars Publishing",
+  "publisher": "Cambridge Scholars Publishing",
+  "isbn": "9781527519350",
+  "page_count": 412,
+  "url_original": "https://www.insightturkey.com/asia/the-political-history-of-muslim-bengal-an-unfinished-battle-of-faith",
+  "verification_status": "verified",
+  "sources": [
+   {
+    "url": "https://www.insightturkey.com/asia/the-political-history-of-muslim-bengal-an-unfinished-battle-of-faith",
+    "kind": "secondary",
+    "evidence": "Insight Turkey book review (reviewed by Mohammad Hossain). Book info: Author Mahmudur Rahman; Publisher Newcastle upon Tyne: Cambridge Scholars Publishing; Year 2019; Pages 412; ISBN 9781527519350. Review identifies the author as former energy adviser to the Bangladesh government and editor of Amar Desh, who wrote the book while imprisoned."
+   },
+   {
+    "url": "https://openlibrary.org/search.json?author=Mahmudur%20Rahman&fields=title,author_name,first_publish_year,publisher,isbn,key,number_of_pages_median,language&limit=50",
+    "kind": "catalog",
+    "evidence": "Open Library search result (work key /works/OL24734248W): The Political History of Muslim Bengal, Mahmudur Rahman, Cambridge Scholars Publishing, first published 2019, ISBN 9781527519350 / 152751935X, 412 pages."
+   }
+  ],
+  "note": "Full subtitle taken from the review page heading and bookseller listings; publisher product page did not load (JavaScript only) on 2026-12-10."
+ }
+]

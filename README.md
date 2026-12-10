@@ -1,0 +1,31 @@
+# Mahmudur Rahman Digital Archive
+
+Searchable, source-verified archive of writings, books, speeches, interviews and media appearances of Dr. Mahmudur Rahman (2007–present).
+
+Stack: Next.js + PostgreSQL (plain `pg`, no ORM).
+
+## Run locally
+
+```bash
+cp .env.example .env.local      # set DATABASE_URL, ADMIN_PASSWORD, SESSION_SECRET
+npm install
+set -a; . ./.env.local; set +a
+npm run db:setup                # create tables
+npm run db:import               # load data/research/*.json as Pending
+npm run dev                     # http://localhost:3000, admin at /admin
+```
+
+## How records flow
+
+1. Research files live in `data/research/*.json`. Every record has at least one source URL that was opened, plus a note on what was checked.
+2. `npm run db:import` inserts them with `review_status = pending`. Existing `url_original` values are skipped, so it is safe to re-run.
+3. The editor reviews each record in `/admin` (open the source, then Approve / Reject / Edit).
+4. The public site shows only records that are **approved** AND marked **Verified** or **Partially Verified**. Unverified, Source Unavailable and Duplicate records never appear publicly.
+
+## Database
+
+`db/schema.sql`: `records` (all item types), `sources`, `verification_records`, `topics`, `record_topics`, `transcripts`, `duplicate_records`, `research_notes`, `person_profile`.
+
+## Deploy
+
+Any Node host + PostgreSQL works (for example Vercel + Neon). Set the three env vars, run `npm run db:setup` and `npm run db:import` once against the production database.

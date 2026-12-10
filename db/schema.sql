@@ -1,0 +1,106 @@
+-- Mahmudur Rahman Digital Archive schema.
+-- One main `records` table holds every item type; supporting tables hold
+-- sources, verification history, topics, transcripts, duplicates and notes.
+
+CREATE TABLE IF NOT EXISTS person_profile (
+  id            SERIAL PRIMARY KEY,
+  name_en       TEXT NOT NULL,
+  name_bn       TEXT,
+  name_variants TEXT[] NOT NULL DEFAULT '{}',
+  bio           TEXT,
+  bio_source_url TEXT,
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS records (
+  id                  SERIAL PRIMARY KEY,
+  record_type         TEXT NOT NULL CHECK (record_type IN (
+    'newspaper_article','newspaper_column','editorial','book','book_chapter',
+    'youtube_video','tv_appearance','radio_appearance','talk_show',
+    'public_speech','lecture','interview','social_media_post','event',
+    'newspaper_archive','reference')),
+  -- Title exactly as published. Never rewritten.
+  title_original      TEXT NOT NULL,
+  title_en            TEXT,                 -- optional English rendering, marked as translation
+  language            TEXT,                 -- 'bn', 'en', ...
+  published_date      DATE,                 -- only if shown on the source
+  date_precision      TEXT NOT NULL DEFAULT 'unknown'
+                      CHECK (date_precision IN ('day','month','year','unknown')),
+  role                TEXT,                 -- author, speaker, interviewee, guest, featured
+  outlet              TEXT,                 -- newspaper, channel, publisher, platform
+  programme           TEXT,                 -- TV/radio programme or column series name
+  account_type        TEXT CHECK (account_type IN ('personal','official_org','third_party')),
+  url_original        TEXT,
+  url_archive         TEXT,                 -- e.g. web.archive.org snapshot
+  publisher           TEXT,
+  isbn                TEXT,
+  edition             TEXT,
+  page_count          INT,
+  duration            TEXT,
+  parent_id           INT REFERENCES records(id) ON DELETE SET NULL,  -- chapter -> book
+  summary             TEXT,                 -- only facts stated on the source
+  verification_status TEXT NOT NULL DEFAULT 'unverified' CHECK (verification_status IN (
+    'verified','partially_verified','unverified','source_unavailable','duplicate')),
+  review_status       TEXT NOT NULL DEFAULT 'pending'
+                      CHECK (review_status IN ('pending','approved','rejected')),
+  added_by            TEXT NOT NULL DEFAULT 'claude',
+  created_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at          TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS records_url_original_uq ON records (url_original) WHERE url_original IS NOT NULL;
+CREATE INDEX IF NOT EXISTS records_public_idx ON records (review_status, verification_status, record_type);
+CREATE INDEX IF NOT EXISTS records_date_idx ON records (published_date);
+
+-- Every record needs at least one traceable source.
+CREATE TABLE IF NOT EXISTS sources (
+  id            SERIAL PRIMARY KEY,
+  record_id     INT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+  url           TEXT NOT NULL,
+  source_kind   TEXT NOT NULL DEFAULT 'original'
+                CHECK (source_kind IN ('original','archive','catalog','secondary')),
+  evidence      TEXT,          -- what on the page confirms the details (byline, uploader, etc.)
+  accessed_at   DATE NOT NULL DEFAULT CURRENT_DATE
+);
+CREATE INDEX IF NOT EXISTS sources_record_idx ON sources (record_id);
+
+CREATE TABLE IF NOT EXISTS verification_records (
+  id          SERIAL PRIMARY KEY,
+  record_id   INT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+  status      TEXT NOT NULL,
+  note        TEXT,
+  checked_by  TEXT NOT NULL,
+  checked_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS topics (
+  id    SERIAL PRIMARY KEY,
+  name  TEXT NOT NULL UNIQUE
+);
+CREATE TABLE IF NOT EXISTS record_topics (
+  record_id INT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+  topic_id  INT NOT NULL REFERENCES topics(id) ON DELETE CASCADE,
+  PRIMARY KEY (record_id, topic_id)
+);
+
+-- Transcripts only from an original source (official captions, published text). Never generated.
+CREATE TABLE IF NOT EXISTS transcripts (
+  id          SERIAL PRIMARY KEY,
+  record_id   INT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+  language    TEXT,
+  text        TEXT NOT NULL,
+  source_url  TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS duplicate_records (
+  id            SERIAL PRIMARY KEY,
+  record_id     INT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+  duplicate_of  INT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+  note          TEXT
+);
+
+CREATE TABLE IF NOT EXISTS research_notes (
+  id          SERIAL PRIMARY KEY,
+  record_id   INT REFERENCES records(id) ON DELETE CASCADE,
+  note        TEXT NOT NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);

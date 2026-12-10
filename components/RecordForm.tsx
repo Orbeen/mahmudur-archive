@@ -1,0 +1,60 @@
+'use client';
+import { useActionState } from 'react';
+import { saveRecord } from '@/app/admin/actions';
+import { TYPE_LABELS, VERIFICATION_LABELS } from '@/lib/labels';
+
+type Init = Record<string, string | number | null | undefined>;
+
+export function RecordForm({ init = {} }: { init?: Init }) {
+  const [state, action, pending] = useActionState(saveRecord, null);
+  const v = (k: string) => (init[k] ?? '') as string;
+  const text = (name: string, label: string, type = 'text') => (
+    <div><label>{label}</label><input name={name} type={type} defaultValue={v(name)} /></div>
+  );
+  return (
+    <form action={action} className="search">
+      {init.id && <input type="hidden" name="id" value={String(init.id)} />}
+      <div className="grid2">
+        <div><label>Type *</label>
+          <select name="record_type" defaultValue={v('record_type') || 'newspaper_column'}>
+            {Object.entries(TYPE_LABELS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+          </select></div>
+        <div><label>Verification</label>
+          <select name="verification_status" defaultValue={v('verification_status') || 'unverified'}>
+            {Object.entries(VERIFICATION_LABELS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+          </select></div>
+        <div><label>Review</label>
+          <select name="review_status" defaultValue={v('review_status') || 'pending'}>
+            <option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option>
+          </select></div>
+      </div>
+      <div><label>Original title * (exactly as published)</label><input name="title_original" defaultValue={v('title_original')} required /></div>
+      <div className="grid2">
+        {text('title_en', 'English title (translation)')}
+        <div><label>Language</label><select name="language" defaultValue={v('language')}><option value="">—</option><option value="bn">Bangla</option><option value="en">English</option></select></div>
+        {text('published_date', 'Published date (only if on source)', 'date')}
+        <div><label>Date precision</label><select name="date_precision" defaultValue={v('date_precision') || 'unknown'}>
+          {['day', 'month', 'year', 'unknown'].map((p) => <option key={p}>{p}</option>)}</select></div>
+        {text('role', 'Role (author, speaker, guest…)')}
+        {text('outlet', 'Outlet (newspaper, channel, publisher, platform)')}
+        {text('programme', 'Programme / column name')}
+        <div><label>Account type (social/YouTube)</label><select name="account_type" defaultValue={v('account_type')}>
+          <option value="">—</option><option value="personal">Personal</option><option value="official_org">Official organisation</option><option value="third_party">Third party</option></select></div>
+        {text('url_original', 'Original URL')}
+        {text('url_archive', 'Archived URL')}
+        {text('publisher', 'Publisher')}
+        {text('isbn', 'ISBN')}
+        {text('edition', 'Edition')}
+        {text('page_count', 'Page count', 'number')}
+        {text('duration', 'Duration')}
+        {text('topics', 'Topics (comma separated)')}
+      </div>
+      <div><label>Summary (only facts stated on the source)</label><textarea name="summary" defaultValue={v('summary')} /></div>
+      <div><label>Sources * — one per line: url | original/archive/catalog/secondary | evidence</label>
+        <textarea name="sources" defaultValue={v('sources')} required /></div>
+      <div><label>Research note (added to history)</label><textarea name="note" /></div>
+      {state?.error && <p style={{ color: '#a3261b' }}>{state.error}</p>}
+      <button disabled={pending}>Save</button>
+    </form>
+  );
+}

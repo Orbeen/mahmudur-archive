@@ -1,6 +1,6 @@
 import { q } from '@/lib/db';
 import { requireOwner } from '@/lib/auth';
-import { setMemberStatus } from '../../actions';
+import { setMemberStatus, addMember } from '../../actions';
 
 type Member = { id: number; email: string; name: string | null; status: string; created_at: Date };
 
@@ -22,6 +22,11 @@ export default async function Team() {
     <>
       <h1>Team</h1>
       <p className="meta">Team members sign up with Google at /admin/login. Approved members can add, edit and approve records.</p>
+      <form action={addMember} className="row" style={{ margin: '12px 0' }}>
+        <input type="email" name="email" placeholder="team.member@gmail.com" required style={{ maxWidth: 320 }} />
+        <button>Add as approved member</button>
+      </form>
+      <p className="meta">Added people log in with Google using this same email.</p>
       {!members.length && <p>No sign-ups yet.</p>}
       <ul className="results">
         {members.map((m) => (

@@ -28,4 +28,10 @@ npm run dev                     # http://localhost:3000, admin at /admin
 
 ## Deploy
 
-Any Node host + PostgreSQL works (for example Vercel + Neon). Set the three env vars, run `npm run db:setup` and `npm run db:import` once against the production database.
+Any Node host + PostgreSQL works (for example Vercel + Neon). Set the env vars (DATABASE_URL, ADMIN_PASSWORD, SESSION_SECRET, OWNER_EMAIL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET), run `npm run db:setup` and `npm run db:import` once against the production database.
+
+## Team access
+
+Team members sign up at `/admin/login` with Google. New accounts are **pending** until the owner (`OWNER_EMAIL`) approves them at `/admin/team`. Approved members have full editor rights; every change is logged with their email. The owner can also log in with `ADMIN_PASSWORD` as a backup.
+
+Google OAuth client: type "Web application", authorized redirect URI `https://<your-domain>/auth/google/callback`.

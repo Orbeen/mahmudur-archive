@@ -24,7 +24,7 @@ export function AttachForm({ id }: { id: number }) {
   return (
     <div className="row">
       <input type="file" multiple accept={FILE_ACCEPT} onChange={(e) => setFiles(Array.from(e.target.files ?? []))} style={{ maxWidth: 320 }} />
-      <button type="button" disabled={!files.length || busy} onClick={go}>Upload</button>
+      <button type="button" disabled={!files.length || busy} onClick={go}>Upload new version</button>
       {msg && <span className="meta">{msg}</span>}
     </div>
   );

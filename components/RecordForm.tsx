@@ -2,6 +2,7 @@
 import { useActionState, useState, startTransition } from 'react';
 import { saveRecord } from '@/app/admin/actions';
 import { uploadFiles, FILE_ACCEPT } from './FileUpload';
+import { useSimilar, SimilarList } from './SimilarRecords';
 import { TYPE_LABELS, VERIFICATION_LABELS } from '@/lib/labels';
 
 type Init = Record<string, string | number | null | undefined>;
@@ -10,6 +11,7 @@ export function RecordForm({ init = {}, canReview = false }: { init?: Init; canR
   const [state, dispatch, pending] = useActionState(saveRecord, null);
   const [progress, setProgress] = useState('');
   const [uploadError, setUploadError] = useState('');
+  const { recs, onFormInput } = useSimilar(Number(init.id) || 0);
   async function action(fd: FormData) {
     setUploadError('');
     const files = (fd.getAll('files') as File[]).filter((f) => f.size > 0);
@@ -29,7 +31,7 @@ export function RecordForm({ init = {}, canReview = false }: { init?: Init; canR
     <div><label>{label}</label><input name={name} type={type} defaultValue={v(name)} /></div>
   );
   return (
-    <form action={action} className="search">
+    <form action={action} className="search" onInput={(e) => onFormInput(e.currentTarget)}>
       {init.id && <input type="hidden" name="id" value={String(init.id)} />}
       <div className="grid2">
         <div><label>Type *</label>
@@ -50,6 +52,7 @@ export function RecordForm({ init = {}, canReview = false }: { init?: Init; canR
         )}
       </div>
       <div><label>Original title * (exactly as published)</label><input name="title_original" defaultValue={v('title_original')} required /></div>
+      <SimilarList recs={recs} />
       <div className="grid2">
         {text('title_en', 'English title (translation)')}
         <div><label>Language</label><select name="language" defaultValue={v('language')}><option value="">—</option><option value="bn">Bangla</option><option value="en">English</option></select></div>
@@ -77,7 +80,9 @@ export function RecordForm({ init = {}, canReview = false }: { init?: Init; canR
         <input type="file" name="files" multiple accept={FILE_ACCEPT} /></div>
       <div><label>Research note (added to history)</label><textarea name="note" /></div>
       {progress && <p className="meta">{progress}</p>}
-      {(uploadError || state?.error) && <p style={{ color: '#a3261b' }}>{uploadError || state?.error}</p>}
+      <SimilarList recs={recs} />
+      {(uploadError || state?.error) && <p style={{ color: '#a3261b' }}>{uploadError || state?.error}
+        {state?.dupId && <> <a href={`/admin/record/${state.dupId}`}>Open record #{state.dupId}</a></>}</p>}
       <button disabled={pending || !!progress}>Save</button>
     </form>
   );

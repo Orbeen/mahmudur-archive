@@ -2,6 +2,7 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { pool } from '@/lib/db';
+import { findLinkDup, findFileDup } from '@/lib/dup';
 import { checkPassword, startSession, endSession, requireUser, can, canEditRecord, ownerEmail } from '@/lib/auth';
 
 export async function login(_: unknown, form: FormData) {
@@ -40,13 +41,18 @@ function parseSources(text: string) {
   });
 }
 
-type Upload = { url: string; name: string; size: number };
+type Upload = { url: string; name: string; size: number; sha256?: string };
 const BLOB_URL = /^https:\/\/[a-z0-9]+\.(private|public)\.blob\.vercel-storage\.com\//;
 function parseUploads(raw: FormDataEntryValue | null): Upload[] {
   if (!raw) return [];
   const list = JSON.parse(String(raw)) as Upload[];
-  if (!Array.isArray(list) || list.some((u) => !BLOB_URL.test(u.url))) throw new Error('Bad upload');
+  if (!Array.isArray(list) || list.some((u) => !BLOB_URL.test(u.url) || (u.sha256 && !/^[0-9a-f]{64}$/.test(u.sha256)))) throw new Error('Bad upload');
   return list;
+}
+
+async function fileDupError(uploads: Upload[]) {
+  const d = await findFileDup(uploads.map((u) => u.sha256).filter((h): h is string => !!h));
+  return d.length ? `"${d[0].filename}" is already uploaded on record #${d[0].record_id}.` : null;
 }
 
 export async function saveRecord(_: unknown, form: FormData) {
@@ -68,6 +74,10 @@ export async function saveRecord(_: unknown, form: FormData) {
   const { rows: had } = id ? await pool.query('SELECT 1 FROM attachments WHERE record_id = $1 LIMIT 1', [id]) : { rows: [] };
   if (!vals[1]) return { error: 'Original title is required.' };
   if (sources.some((s) => !/^https?:\/\//.test(s.url))) return { error: 'Every source line must start with a valid URL.' };
+  const dup = await findLinkDup([String(form.get('url_original') ?? '').trim(), ...sources.filter((s) => s.kind === 'original').map((s) => s.url)], id ?? 0);
+  if (dup) return { error: `This link is already in the archive: #${dup.id} ${dup.title_original}.`, dupId: dup.id };
+  const fileDup = await fileDupError(uploads);
+  if (fileDup) return { error: fileDup };
   if (!sources.length && !uploads.length && !had.length) return { error: 'Add at least one source URL or upload the document.' };
   const topics = String(form.get('topics') ?? '').split(',').map((t) => t.trim()).filter(Boolean);
 
@@ -84,7 +94,7 @@ export async function saveRecord(_: unknown, form: FormData) {
       recId = rows[0].id;
     }
     for (const s of sources) await c.query('INSERT INTO sources (record_id, url, source_kind, evidence) VALUES ($1,$2,$3,$4)', [recId, s.url, s.kind, s.evidence]);
-    for (const u of uploads) await c.query('INSERT INTO attachments (record_id, blob_url, filename, size_bytes, uploaded_by) VALUES ($1,$2,$3,$4,$5)', [recId, u.url, u.name, u.size, user.email]);
+    for (const u of uploads) await c.query('INSERT INTO attachments (record_id, blob_url, filename, size_bytes, uploaded_by, sha256) VALUES ($1,$2,$3,$4,$5,$6)', [recId, u.url, u.name, u.size, user.email, u.sha256 ?? null]);
     for (const t of topics) {
       const { rows } = await c.query('INSERT INTO topics (name) VALUES ($1) ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name RETURNING id', [t]);
       await c.query('INSERT INTO record_topics VALUES ($1,$2) ON CONFLICT DO NOTHING', [recId, rows[0].id]);
@@ -108,8 +118,11 @@ export async function saveRecord(_: unknown, form: FormData) {
 export async function addAttachments(form: FormData) {
   const user = await requireUser();
   const id = Number(form.get('id'));
-  for (const u of parseUploads(form.get('uploads')))
-    await pool.query('INSERT INTO attachments (record_id, blob_url, filename, size_bytes, uploaded_by) VALUES ($1,$2,$3,$4,$5)', [id, u.url, u.name, u.size, user.email]);
+  const uploads = parseUploads(form.get('uploads'));
+  const fileDup = await fileDupError(uploads);
+  if (fileDup) throw new Error(fileDup);
+  for (const u of uploads)
+    await pool.query('INSERT INTO attachments (record_id, blob_url, filename, size_bytes, uploaded_by, sha256) VALUES ($1,$2,$3,$4,$5,$6)', [id, u.url, u.name, u.size, user.email, u.sha256 ?? null]);
   revalidatePath(`/admin/record/${id}`);
 }
 

@@ -176,3 +176,5 @@ body:has(.portal) .site-footer { padding-left:24px; text-align:center; }
   .top-links { margin-left:0; }
 }
 .wrap main { overflow-wrap:anywhere; }
+img.mark { display:block; width:140px; height:140px; object-fit:cover; padding:0; }
+button, .btn { white-space:nowrap; } .top-search button, .portal-search button { flex:none; } .top-search input { min-width:0; }

@@ -129,7 +129,7 @@ async function Portal() {
   ];
   return (
     <div className="portal">
-      <div className="mark" aria-hidden="true">মা</div>
+      <img className="mark" src="/portrait.jpg" alt="মাহমুদুর রহমান" width={140} height={140} />
       <h1>মাহমুদুর রহমান আর্কাইভ</h1>
       <p className="tag">সূত্রসহ, যাচাই করা লেখা, বক্তব্য ও তথ্যের উন্মুক্ত ভাণ্ডার</p>
       <div className="ring">

@@ -22,6 +22,15 @@ npm run dev                     # http://localhost:3000, admin at /admin
 3. The editor reviews each record in `/admin` (open the source, then Approve / Reject / Edit).
 4. The public site shows only records that are **approved** AND marked **Verified** or **Partially Verified**. Unverified, Source Unavailable and Duplicate records never appear publicly.
 
+## Topics, statements, timeline
+
+- `data/topics.json`: the controlled topic list (topic / person / org). Admins add more at `/admin/topics`.
+- `data/tags/*.json`: `{ url_original, topics }` tags added to existing records (additive).
+- `data/statements/*.json`: exact quotes `{ url_original, quote, locator, context, topics }`, imported as pending.
+- `data/timeline/*.json`: life events `{ date, precision, title, description, category, sources: [{url, evidence}] }`, imported as pending.
+
+Public pages: `/topics`, `/topic/<slug>` (what he said, by date), `/timeline`, `/stats`, `/method`. A statement or event is public only when an editor approves it as Verified or Partially Verified (and, for a statement, its record is public too). Optional env: `CONTACT_EMAIL` (shown on `/method`), `SITE_URL`.
+
 ## Database
 
 `db/schema.sql`: `records` (all item types), `sources`, `verification_records`, `topics`, `record_topics`, `transcripts`, `duplicate_records`, `research_notes`, `person_profile`.

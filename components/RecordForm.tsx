@@ -71,7 +71,7 @@ export function RecordForm({ init = {}, canReview = false }: { init?: Init; canR
         {text('edition', 'Edition')}
         {text('page_count', 'Page count', 'number')}
         {text('duration', 'Duration')}
-        {text('topics', 'Topics (comma separated)')}
+        {text('topics', 'Topics (comma separated, from the topic list at /admin/topics)')}
       </div>
       <div><label>Summary (only facts stated on the source)</label><textarea name="summary" defaultValue={v('summary')} /></div>
       <div><label>Sources — one per line: url | original/archive/catalog/secondary | evidence</label>

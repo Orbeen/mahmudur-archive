@@ -9,7 +9,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const user = await requireUser();
   return (
     <div className="admin-wide">
-      <div className="row" style={{ justifyContent: 'space-between', marginBottom: 16 }}>
+      <div className="row admin-tabs" style={{ justifyContent: 'space-between', marginBottom: 16 }}>
         <div className="row">
           <Link href="/admin?status=pending">Pending</Link>
           <Link href="/admin?status=approved">Approved</Link>

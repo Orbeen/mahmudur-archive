@@ -18,7 +18,7 @@ export function buildWhere(f: Filters) {
       OR EXISTS (SELECT 1 FROM statements s WHERE s.record_id = records.id AND s.review_status = 'approved' AND ${N('s.quote')} ILIKE ${p})
       OR EXISTS (SELECT 1 FROM transcripts tr WHERE tr.record_id = records.id AND ${N('tr.text')} ILIKE ${p}))`);
   }
-  if (f.type) add('record_type = ?', f.type);
+  if (f.type) add('record_type = ANY(?)', f.type.split(','));
   if (f.lang) add('language = ?', f.lang);
   if (f.year && /^\d{4}$/.test(f.year)) add("EXTRACT(YEAR FROM published_date) = ?", Number(f.year));
   if (f.outlet) add('outlet = ?', f.outlet);

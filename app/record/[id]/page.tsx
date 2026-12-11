@@ -74,11 +74,7 @@ export default async function RecordPage({ params }: { params: Promise<{ id: str
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
-      <p><Link href="/">← Back to search</Link></p>
-      <RecordDetails record={r} />
-      {topics.length > 0 && (
-        <p className="counts">{topics.map((t) => <Link key={t.id} href={`/topic/${t.slug}`}>{t.name}</Link>)}</p>
-      )}
+      <RecordDetails record={r} topics={topics} />
       {statements.length > 0 && (<><h2>এই উৎস থেকে উক্তি</h2><StatementList items={statements} showRecord={false} /></>)}
       <CiteBox {...c} />
       {related.length > 0 && (<>

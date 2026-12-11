@@ -1,9 +1,10 @@
-import { q, type RecordRow } from '@/lib/db';
+import Link from 'next/link';
+import { q, type RecordRow, type Topic } from '@/lib/db';
 import { TYPE_LABELS, VERIFICATION_LABELS, LANG_LABELS, formatDate } from '@/lib/labels';
 
 type Source = { id: number; url: string; source_kind: string; evidence: string | null; accessed_at: Date };
 
-export async function RecordDetails({ record: r }: { record: RecordRow }) {
+export async function RecordDetails({ record: r, topics = [] }: { record: RecordRow; topics?: Topic[] }) {
   const [sources, transcripts] = await Promise.all([
     q<Source>('SELECT * FROM sources WHERE record_id = $1 ORDER BY id', [r.id]),
     q<{ text: string; source_url: string }>('SELECT text, source_url FROM transcripts WHERE record_id = $1', [r.id]),
@@ -22,19 +23,26 @@ export async function RecordDetails({ record: r }: { record: RecordRow }) {
     ['Pages', r.page_count],
     ['Duration', r.duration],
     ['English title (translation)', r.title_en],
-    ['Original link', r.url_original && <a href={r.url_original} target="_blank" rel="noopener noreferrer">{r.url_original}</a>],
-    ['Archived copy', r.url_archive && <a href={r.url_archive} target="_blank" rel="noopener noreferrer">{r.url_archive}</a>],
-    ['Summary (from source)', r.summary],
+    ['Original link', r.url_original && <a href={r.url_original} target="_blank" rel="noopener noreferrer">{host(r.url_original)} ↗</a>],
+    ['Archived copy', r.url_archive && <a href={r.url_archive} target="_blank" rel="noopener noreferrer">Wayback ↗</a>],
+    ['Topics', topics.length ? topics.map((t, i) => <span key={t.id}>{i ? ', ' : ''}<Link href={`/topic/${t.slug}`}>{t.name}</Link></span>) : null],
   ];
   return (
     <article>
       <h1>{r.title_original}</h1>
-      <p><span className={`badge ${r.verification_status}`}>{VERIFICATION_LABELS[r.verification_status]}</span></p>
-      <dl className="fields">
-        {fields.filter(([, v]) => v !== null && v !== undefined && v !== '').map(([k, v]) => (
-          <div key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd>{v}</dd></div>
-        ))}
-      </dl>
+      <p className="sub-line">
+        {[TYPE_LABELS[r.record_type], r.outlet ?? r.publisher].filter(Boolean).join(' · ')}{' '}
+        <span className={`badge ${r.verification_status}`}>{VERIFICATION_LABELS[r.verification_status]}</span>
+      </p>
+      <table className="infobox">
+        <caption>রেকর্ডের তথ্য</caption>
+        <tbody>
+          {fields.filter(([, v]) => v !== null && v !== undefined && v !== '').map(([k, v]) => (
+            <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      {r.summary ? <p>{r.summary}</p> : <p className="meta">সারাংশ নেই। পুরো লেখা পড়তে মূল সূত্রের লিংকে যান।</p>}
       <h2>Sources</h2>
       {!sources.length && <p className="meta">Original document held in the archive's collection.</p>}
       <ul>
@@ -56,4 +64,8 @@ export async function RecordDetails({ record: r }: { record: RecordRow }) {
       )}
     </article>
   );
+}
+
+function host(u: string) {
+  try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; }
 }

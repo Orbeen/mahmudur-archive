@@ -15,24 +15,38 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="bn" className={`${serif.variable} ${sans.variable}`}>
       <body>
-        <header className="site-header">
+        <header className="topbar">
           <Link href="/" className="brand">
-            <span className="brand-bn">মাহমুদুর রহমান ডিজিটাল আর্কাইভ</span>
+            <span className="brand-bn">মাহমুদুর রহমান আর্কাইভ</span>
             <span className="brand-en">Mahmudur Rahman Digital Archive</span>
           </Link>
-          <nav>
-            <Link href="/">খুঁজুন</Link>
-            <Link href="/topics">বিষয়</Link>
-            <Link href="/timeline">টাইমলাইন</Link>
-            <Link href="/books">বই</Link>
-            <Link href="/stats">পরিসংখ্যান</Link>
-            <Link href="/about">জীবনী</Link>
-            <Link href="/method">পদ্ধতি</Link>
-            <Link href="/admin/login" className="btn secondary">Login</Link>
-            <a href="/auth/google" className="btn">Register</a>
-          </nav>
+          <form action="/" method="get" className="top-search" role="search">
+            <input name="q" placeholder="আর্কাইভে খুঁজুন" aria-label="আর্কাইভে খুঁজুন" />
+            <button type="submit">খুঁজুন</button>
+          </form>
+          <span className="top-links">
+            <Link href="/admin/login">লগইন</Link>
+            <a href="/auth/google">নিবন্ধন</a>
+          </span>
         </header>
-        <main>{children}</main>
+        <div className="wrap">
+          <aside className="side">
+            <nav aria-label="মেনু">
+              <Link href="/">প্রধান পাতা</Link>
+              <Link href="/?q=">সব রেকর্ড</Link>
+              <Link href="/topics">বিষয়</Link>
+              <Link href="/timeline">টাইমলাইন</Link>
+              <Link href="/books">বই</Link>
+              <Link href="/about">জীবনী</Link>
+              <Link href="/stats">পরিসংখ্যান</Link>
+              <h4>সহায়তা</h4>
+              <Link href="/method">পদ্ধতি ও নীতি</Link>
+              <Link href="/changes">পরিবর্তনের লগ</Link>
+              <Link href="/privacy">Privacy</Link>
+            </nav>
+          </aside>
+          <main>{children}</main>
+        </div>
         <footer className="site-footer">
           Every record links to its original source. Only records verified and approved by the archive editor are shown.
           <div><Link href="/method">পদ্ধতি ও নীতি</Link> · <Link href="/changes">পরিবর্তনের লগ</Link> · <Link href="/privacy">Privacy</Link></div>

@@ -97,3 +97,13 @@ export async function setMemberStatus(form: FormData) {
   await pool.query('UPDATE team_members SET status = $1, decided_at = now() WHERE id = $2', [status, Number(form.get('id'))]);
   revalidatePath('/admin/team');
 }
+
+export async function addMember(form: FormData) {
+  await requireOwner();
+  const email = String(form.get('email') ?? '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Invalid email');
+  await pool.query(
+    `INSERT INTO team_members (email, status, decided_at) VALUES ($1, 'approved', now())
+     ON CONFLICT (email) DO UPDATE SET status = 'approved', decided_at = now()`, [email]);
+  revalidatePath('/admin/team');
+}

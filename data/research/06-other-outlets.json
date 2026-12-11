@@ -1,0 +1,97 @@
+[
+ {
+  "record_type": "newspaper_article",
+  "title_original": "Mahmudur Rahman: Journalism, journalists should be free from corporate influence",
+  "language": "en",
+  "published_date": "2024-11-15",
+  "date_precision": "day",
+  "role": "speaker (reported)",
+  "outlet": "Dhaka Tribune",
+  "url_original": "https://www.dhakatribune.com/bangladesh/nation/365284/mahmudur-rahman-journalism-journalists-should-be",
+  "verification_status": "verified",
+  "sources": [
+   {
+    "url": "https://www.dhakatribune.com/bangladesh/nation/365284/mahmudur-rahman-journalism-journalists-should-be",
+    "kind": "original",
+    "evidence": "Report of his speech as chief guest at a discussion at Rangpur Reporters Club. datePublished 2024-11-15T23:13:01+06:00 in page metadata."
+   }
+  ],
+  "note": "Phase 4 (other outlets): found by web search, title and date read from the article page on 2026-12-11."
+ },
+ {
+  "record_type": "newspaper_article",
+  "title_original": "People should protest against fascist govt from beginning: Mahmudur",
+  "language": "en",
+  "published_date": "2025-01-23",
+  "date_precision": "day",
+  "role": "speaker (reported)",
+  "outlet": "BSS (Bangladesh Sangbad Sangstha)",
+  "url_original": "https://www.bssnews.net/others/240622",
+  "verification_status": "verified",
+  "sources": [
+   {
+    "url": "https://www.bssnews.net/others/240622",
+    "kind": "original",
+    "evidence": "Dateline 'DHAKA, Jan 23, 2025 (BSS)'. Reports his remarks to reporters after a court hearing on his appeal."
+   }
+  ],
+  "note": "Phase 4 (other outlets): found by web search, title and date read from the article page on 2026-12-11."
+ },
+ {
+  "record_type": "newspaper_article",
+  "title_original": "Mahmudur Rahman urges counter-narratives to combat ‘negative propaganda’",
+  "language": "en",
+  "published_date": "2025-05-03",
+  "date_precision": "day",
+  "role": "speaker (reported)",
+  "outlet": "UNB (United News of Bangladesh)",
+  "url_original": "https://unb.com.bd/category/Bangladesh/mahmudur-rahman-urges-counter-narratives-to-combat-negative-propaganda/158860",
+  "verification_status": "verified",
+  "sources": [
+   {
+    "url": "https://unb.com.bd/category/Bangladesh/mahmudur-rahman-urges-counter-narratives-to-combat-negative-propaganda/158860",
+    "kind": "original",
+    "evidence": "Page shows 'PUBLISH- MAY 03, 2025, 07:32 PM'. Reports his speech at a DUJ discussion at the Jatiya Press Club on World Press Freedom Day."
+   }
+  ],
+  "note": "Phase 4 (other outlets): found by web search, title and date read from the article page on 2026-12-11."
+ },
+ {
+  "record_type": "newspaper_article",
+  "title_original": "Plot to kill Joy: Mahmudur Rahman sent to jail after surrender",
+  "language": "en",
+  "published_date": "2024-09-29",
+  "date_precision": "day",
+  "role": "subject",
+  "outlet": "The Daily Star",
+  "url_original": "https://www.thedailystar.net/news/bangladesh/crime-justice/news/plot-kill-joy-mahmudur-rahman-sent-jail-after-surrender-3715111",
+  "verification_status": "verified",
+  "sources": [
+   {
+    "url": "https://www.thedailystar.net/news/bangladesh/crime-justice/news/plot-kill-joy-mahmudur-rahman-sent-jail-after-surrender-3715111",
+    "kind": "original",
+    "evidence": "News report about him. datePublished 2024-09-29T11:53:31+06:00 in page metadata."
+   }
+  ],
+  "note": "Phase 4 (other outlets): found by web search, title and date read from the article page on 2026-12-11."
+ },
+ {
+  "record_type": "newspaper_article",
+  "title_original": "সাড়ে পাঁচ বছর পর দেশে ফিরলেন আমার দেশ সম্পাদক মাহমুদুর রহমান",
+  "language": "bn",
+  "published_date": "2024-09-27",
+  "date_precision": "day",
+  "role": "subject",
+  "outlet": "প্রথম আলো (Prothom Alo)",
+  "url_original": "https://www.prothomalo.com/politics/mmnm4odg8z",
+  "verification_status": "verified",
+  "sources": [
+   {
+    "url": "https://www.prothomalo.com/politics/mmnm4odg8z",
+    "kind": "original",
+    "evidence": "News report on his return to Bangladesh. datePublished 2024-09-27T15:58:56+06:00 in page metadata."
+   }
+  ],
+  "note": "Phase 4 (other outlets): found by web search, title and date read from the article page on 2026-12-11."
+ }
+]

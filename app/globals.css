@@ -99,3 +99,80 @@ main:has(.admin-wide) { max-width: none; padding-inline: 32px; }
 .book-card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
 .book-card h3 { margin:0 0 4px; font-size:1.05rem; }
 .src-link { font-size:.85em; color:var(--muted, #666); margin-left:2px; }
+
+/* ---------- Wiki-style theme: top bar, left sidebar, white content panel ---------- */
+:root { --fg:#202122; --muted:#54595d; --line:#c8ccd1; --accent:#36c; --bg:#f8f9fa; --rule:#a2a9b1; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+a:visited { color:#6b4ba1; }
+.topbar { display:flex; align-items:center; gap:20px; padding:10px 24px; background:#fff; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+.topbar .brand { text-decoration:none; color:var(--fg); display:flex; flex-direction:column; line-height:1.25; }
+.topbar .brand-bn { font-weight:600; font-size:1.15rem; }
+.topbar .brand-en { font-size:.75rem; color:var(--muted); }
+.top-search { display:flex; flex:0 1 460px; }
+.top-search input { border-radius:2px 0 0 2px; border-color:var(--rule); }
+.top-search button, .portal-search button { border-radius:0 2px 2px 0; }
+.top-links { margin-left:auto; display:flex; gap:14px; font-size:.92rem; }
+.wrap { display:flex; align-items:flex-start; }
+.side { width:180px; flex:none; padding:14px 18px; font-size:.92rem; }
+.side nav { display:block; }
+.side nav a { display:block; margin:5px 0; }
+.side h4 { color:var(--muted); font-size:.78rem; font-weight:400; margin:18px 0 4px; border-bottom:1px solid var(--line); }
+.wrap main { flex:1; min-width:0; max-width:none; margin:0; background:#fff; border:1px solid #a7d7f9; border-right:0; padding:20px 28px 48px; min-height:70vh; }
+h1 { font-weight:400; font-size:1.9rem; border-bottom:1px solid var(--rule); padding-bottom:4px; margin:0 0 6px; line-height:1.35; }
+h2 { overflow:hidden; font-weight:400; font-size:1.4rem; border-bottom:1px solid var(--rule); padding-bottom:2px; margin:24px 0 8px; }
+h3 { font-size:1.05rem; }
+button, .btn { border-radius:2px; background:var(--accent); }
+input, select, textarea { border-radius:2px; border-color:var(--rule); }
+.site-footer { background:var(--bg); text-align:left; padding:16px 24px 24px 222px; border-top:0; }
+.badge { border-radius:2px; background:#d5fdf4; color:#14866d; }
+.sub-line { color:var(--muted); font-size:.9rem; margin:0 0 14px; }
+/* Cards become flat, wiki-like boxes */
+.results li, ol.statements li, .tl-item, .topic-card, .book-card, .stat-tiles div, .cite, form.search, dl.fields, .notice { border-radius:2px; border-color:var(--line); }
+.results li { border:0; border-bottom:1px solid #eaecf0; padding:10px 0; margin:0; background:none; }
+.counts a { border-radius:2px; background:var(--bg); }
+.counts a.on { background:var(--accent); border-color:var(--accent); }
+blockquote { border-left:4px solid var(--line); background:var(--bg); padding:6px 12px; }
+.st-date, .tl-year { color:var(--fg); }
+.tl-year::before, .bar { background:var(--accent); }
+/* Infobox (record pages) */
+table.infobox { float:right; width:320px; margin:0 0 14px 22px; border:1px solid var(--rule); background:var(--bg); border-collapse:collapse; font-size:.86rem; line-height:1.5; }
+table.infobox caption { background:#eaecf0; border:1px solid var(--rule); border-bottom:0; padding:6px; font-weight:600; }
+table.infobox th { text-align:left; padding:4px 8px; width:100px; vertical-align:top; font-weight:600; }
+table.infobox td { padding:4px 8px; vertical-align:top; word-break:break-word; }
+article::after { content:""; display:table; clear:both; }
+/* Admin: wiki-style tables and tab row */
+table.admin { border:1px solid var(--rule); background:#fff; }
+table.admin th { background:#eaecf0; border:1px solid var(--rule); }
+table.admin td { border:1px solid #eaecf0; }
+.admin-tabs { border-bottom:1px solid var(--rule); padding-bottom:8px; }
+main:has(.admin-wide) { padding-inline:28px; }
+/* Home portal: no sidebar, centred search */
+body:has(.portal) .side, body:has(.portal) .top-search { display:none; }
+body:has(.portal) .wrap main { border:0; background:transparent; }
+body:has(.portal) .site-footer { padding-left:24px; text-align:center; }
+.portal { max-width:860px; margin:10px auto; text-align:center; }
+.portal h1 { border:0; font-size:2.2rem; margin:0; }
+.mark { width:110px; height:110px; border-radius:50%; margin:0 auto 10px; border:2px solid var(--rule); display:flex; align-items:center; justify-content:center; font:700 2.6rem var(--font-serif), serif; color:var(--muted); background:#fff; }
+.tag { color:var(--muted); margin:0 0 26px; }
+.ring { display:grid; grid-template-columns:1fr 1fr; gap:14px 200px; max-width:740px; margin:0 auto 26px; text-align:left; }
+.ring div:nth-child(odd) { text-align:right; }
+.ring a { font-size:1.2rem; font-weight:600; }
+.ring small { display:block; color:var(--muted); font-size:.82rem; }
+.portal-search { display:flex; max-width:620px; margin:0 auto 14px; }
+.portal-search input { font-size:1.05rem; padding:10px 12px; border-radius:2px 0 0 2px; }
+.chips { font-size:.9rem; color:var(--muted); }
+.chips a { margin:0 6px; }
+@media (max-width:760px) {
+  .wrap { flex-direction:column; }
+  .side { width:100%; padding:8px 16px; border-bottom:1px solid var(--line); }
+  .side nav { display:flex; flex-wrap:wrap; gap:4px 14px; }
+  .side nav a { margin:0; }
+  .side h4 { display:none; }
+  .wrap main { border:0; padding:16px; }
+  .site-footer { padding-left:16px; }
+  table.infobox { float:none; width:100%; margin:0 0 14px; }
+  .ring { gap:12px 24px; }
+  .top-links { margin-left:0; }
+}
+.wrap main { overflow-wrap:anywhere; }

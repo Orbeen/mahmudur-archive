@@ -44,7 +44,7 @@ export default async function Team() {
             </div>
             {m.email !== owner && (
               <div className="row">
-                <form action={setMemberRole} className="row">
+                <form key={m.role} action={setMemberRole} className="row">
                   <input type="hidden" name="id" value={m.id} />
                   <select name="role" defaultValue={m.role} style={{ maxWidth: 120 }}><RoleOptions /></select>
                   <button className="secondary">Set role</button>

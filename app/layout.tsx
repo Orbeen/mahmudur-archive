@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main>{children}</main>
         <footer className="site-footer">
           Every record links to its original source. Only records verified and approved by the archive editor are shown.
-          <div><Link href="/method">পদ্ধতি ও নীতি</Link> · <Link href="/privacy">Privacy</Link></div>
+          <div><Link href="/method">পদ্ধতি ও নীতি</Link> · <Link href="/changes">পরিবর্তনের লগ</Link> · <Link href="/privacy">Privacy</Link></div>
         </footer>
       </body>
     </html>

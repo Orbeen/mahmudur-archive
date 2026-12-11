@@ -22,7 +22,7 @@ export async function RecordDetails({ record: r, topics = [] }: { record: Record
     ['Edition', r.edition],
     ['Pages', r.page_count],
     ['Duration', r.duration],
-    ['English title (translation)', r.title_en],
+    ['English title', r.title_en && <>{r.title_en} <span className="tr-label">অনুবাদ · translation</span></>],
     ['Original link', r.url_original && <a href={r.url_original} target="_blank" rel="noopener noreferrer">{host(r.url_original)} ↗</a>],
     ['Archived copy', r.url_archive && <a href={r.url_archive} target="_blank" rel="noopener noreferrer">Wayback ↗</a>],
     ['Topics', topics.length ? topics.map((t, i) => <span key={t.id}>{i ? ', ' : ''}<Link href={`/topic/${t.slug}`}>{t.name}</Link></span>) : null],

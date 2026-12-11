@@ -1,12 +1,29 @@
 'use client';
-import { useActionState } from 'react';
+import { useActionState, useState, startTransition } from 'react';
 import { saveRecord } from '@/app/admin/actions';
+import { uploadFiles, FILE_ACCEPT } from './FileUpload';
 import { TYPE_LABELS, VERIFICATION_LABELS } from '@/lib/labels';
 
 type Init = Record<string, string | number | null | undefined>;
 
-export function RecordForm({ init = {} }: { init?: Init }) {
-  const [state, action, pending] = useActionState(saveRecord, null);
+export function RecordForm({ init = {}, canReview = false }: { init?: Init; canReview?: boolean }) {
+  const [state, dispatch, pending] = useActionState(saveRecord, null);
+  const [progress, setProgress] = useState('');
+  const [uploadError, setUploadError] = useState('');
+  async function action(fd: FormData) {
+    setUploadError('');
+    const files = (fd.getAll('files') as File[]).filter((f) => f.size > 0);
+    fd.delete('files');
+    try {
+      if (files.length) fd.set('uploads', JSON.stringify(await uploadFiles(files, setProgress)));
+    } catch (e) {
+      setUploadError(`Upload failed: ${(e as Error).message}`);
+      return;
+    } finally {
+      setProgress('');
+    }
+    startTransition(() => dispatch(fd));
+  }
   const v = (k: string) => (init[k] ?? '') as string;
   const text = (name: string, label: string, type = 'text') => (
     <div><label>{label}</label><input name={name} type={type} defaultValue={v(name)} /></div>
@@ -23,10 +40,14 @@ export function RecordForm({ init = {} }: { init?: Init }) {
           <select name="verification_status" defaultValue={v('verification_status') || 'unverified'}>
             {Object.entries(VERIFICATION_LABELS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
           </select></div>
-        <div><label>Review</label>
-          <select name="review_status" defaultValue={v('review_status') || 'pending'}>
-            <option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option>
-          </select></div>
+        {canReview ? (
+          <div><label>Review</label>
+            <select name="review_status" defaultValue={v('review_status') || 'pending'}>
+              <option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option>
+            </select></div>
+        ) : (
+          <div><label>Review</label><p className="meta">Pending until an editor approves.</p></div>
+        )}
       </div>
       <div><label>Original title * (exactly as published)</label><input name="title_original" defaultValue={v('title_original')} required /></div>
       <div className="grid2">
@@ -50,11 +71,14 @@ export function RecordForm({ init = {} }: { init?: Init }) {
         {text('topics', 'Topics (comma separated)')}
       </div>
       <div><label>Summary (only facts stated on the source)</label><textarea name="summary" defaultValue={v('summary')} /></div>
-      <div><label>Sources * — one per line: url | original/archive/catalog/secondary | evidence</label>
-        <textarea name="sources" defaultValue={v('sources')} required /></div>
+      <div><label>Sources — one per line: url | original/archive/catalog/secondary | evidence</label>
+        <textarea name="sources" defaultValue={v('sources')} /></div>
+      <div><label>Upload document (PDF, scan, Word, book). Needed if the item is not on the web. Only the team can see files.</label>
+        <input type="file" name="files" multiple accept={FILE_ACCEPT} /></div>
       <div><label>Research note (added to history)</label><textarea name="note" /></div>
-      {state?.error && <p style={{ color: '#a3261b' }}>{state.error}</p>}
-      <button disabled={pending}>Save</button>
+      {progress && <p className="meta">{progress}</p>}
+      {(uploadError || state?.error) && <p style={{ color: '#a3261b' }}>{uploadError || state?.error}</p>}
+      <button disabled={pending || !!progress}>Save</button>
     </form>
   );
 }

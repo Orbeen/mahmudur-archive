@@ -32,6 +32,7 @@ export type RecordRow = {
   summary: string | null;
   verification_status: string;
   review_status: string;
+  added_by: string;
   created_at: Date;
 };
 

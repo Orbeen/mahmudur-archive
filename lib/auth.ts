@@ -4,7 +4,13 @@ import { redirect } from 'next/navigation';
 import { pool } from './db';
 
 const COOKIE = 'admin_session';
-export type User = { email: string; isOwner: boolean };
+export type Role = 'admin' | 'editor' | 'member';
+export type User = { email: string; role: Role; isOwner: boolean };
+const RANK: Record<Role, number> = { member: 1, editor: 2, admin: 3 };
+export const can = (u: User, need: Role) => RANK[u.role] >= RANK[need];
+// Members may edit only their own records while still pending; editors and admins edit anything.
+export const canEditRecord = (u: User, rec: { added_by: string; review_status: string }) =>
+  can(u, 'editor') || (rec.added_by === u.email && rec.review_status === 'pending');
 
 function sign(value: string) {
   const secret = process.env.SESSION_SECRET;
@@ -43,20 +49,16 @@ export async function getUser(): Promise<User | null> {
   const [exp, who64, sig] = v?.split('.') ?? [];
   if (!exp || !who64 || !sig || Number(exp) < Date.now() || !safeEqual(sig, sign(`${exp}.${who64}`))) return null;
   const who = Buffer.from(who64, 'base64url').toString();
-  if (who === 'owner') return { email: ownerEmail() || 'owner', isOwner: true };
-  if (ownerEmail() && who === ownerEmail()) return { email: who, isOwner: true };
-  const { rowCount } = await pool.query("SELECT 1 FROM team_members WHERE email = $1 AND status = 'approved'", [who]);
-  return rowCount ? { email: who, isOwner: false } : null;
+  if (who === 'owner') return { email: ownerEmail() || 'owner', role: 'admin', isOwner: true };
+  if (ownerEmail() && who === ownerEmail()) return { email: who, role: 'admin', isOwner: true };
+  const { rows } = await pool.query("SELECT role FROM team_members WHERE email = $1 AND status = 'approved'", [who]);
+  return rows.length ? { email: who, role: rows[0].role as Role, isOwner: false } : null;
 }
 
-export async function requireAdmin(): Promise<User> {
+// Any approved team member (or the owner).
+export async function requireUser(need: Role = 'member'): Promise<User> {
   const u = await getUser();
   if (!u) redirect('/admin/login');
-  return u;
-}
-
-export async function requireOwner(): Promise<User> {
-  const u = await requireAdmin();
-  if (!u.isOwner) redirect('/admin');
+  if (!can(u, need)) redirect('/admin');
   return u;
 }

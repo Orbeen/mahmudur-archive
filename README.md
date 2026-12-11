@@ -32,6 +32,12 @@ Any Node host + PostgreSQL works (for example Vercel + Neon). Set the env vars (
 
 ## Team access
 
-Team members sign up at `/admin/login` with Google. New accounts are **pending** until the owner (`OWNER_EMAIL`) approves them at `/admin/team`. Approved members have full editor rights; every change is logged with their email. The owner can also log in with `ADMIN_PASSWORD` as a backup.
+Team members sign up at `/admin/login` with Google. New accounts are **pending** until the owner (`OWNER_EMAIL`) approves them at `/admin/team`. Every change is logged with the person's email. Roles (set by admins at `/admin/team`):
+
+- **Member**: search all records (including pending), add records, upload documents (PDF, scans, books), send tips and correction suggestions. Their records stay Pending and they can edit them only while pending.
+- **Editor**: everything a member can do, plus approve/reject any record (including their own), handle tips and corrections, delete records.
+- **Admin**: everything an editor can do, plus manage the team. The owner is always admin.
+
+Uploads go to a private Vercel Blob store (`BLOB_READ_WRITE_TOKEN`) and are only viewable by logged-in team members, never on the public site. The owner can also log in with `ADMIN_PASSWORD` as a backup.
 
 Google OAuth client: type "Web application", authorized redirect URI `https://<your-domain>/auth/google/callback`.

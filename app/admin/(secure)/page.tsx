@@ -2,8 +2,11 @@ import Link from 'next/link';
 import { q, type RecordRow } from '@/lib/db';
 import { TYPE_LABELS, VERIFICATION_LABELS, formatDate } from '@/lib/labels';
 import { setReview } from '../actions';
+import { requireUser, can } from '@/lib/auth';
 
 export default async function AdminHome({ searchParams }: { searchParams: Promise<{ status?: string; type?: string; q?: string }> }) {
+  const user = await requireUser();
+  const editor = can(user, 'editor');
   const sp = await searchParams;
   const status = ['pending', 'approved', 'rejected'].includes(sp.status ?? '') ? sp.status! : 'pending';
   const params: unknown[] = [status];
@@ -36,19 +39,19 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
             <tr key={r.id}>
               <td>
                 <Link href={`/admin/record/${r.id}`}><b>{r.title_original}</b></Link>
-                <div className="meta">{TYPE_LABELS[r.record_type]} · {formatDate(r.published_date, r.date_precision)} · {r.outlet}</div>
+                <div className="meta">{TYPE_LABELS[r.record_type]} · {formatDate(r.published_date, r.date_precision)} · {r.outlet} · added by {r.added_by}</div>
               </td>
               <td><span className={`badge ${r.verification_status}`}>{VERIFICATION_LABELS[r.verification_status]}</span></td>
-              <td style={{ maxWidth: 260, wordBreak: 'break-all' }}><a href={r.src} target="_blank" rel="noopener noreferrer">{r.src}</a></td>
+              <td style={{ maxWidth: 260, wordBreak: 'break-all' }}>{r.src ? <a href={r.src} target="_blank" rel="noopener noreferrer">{r.src}</a> : <span className="meta">Uploaded document</span>}</td>
               <td>
-                <div className="row">
+                {editor ? <div className="row">
                   {status !== 'approved' && (
                     <form action={setReview}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="approved" /><button>Approve</button></form>
                   )}
                   {status !== 'rejected' && (
                     <form action={setReview}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="rejected" /><button className="danger">Reject</button></form>
                   )}
-                </div>
+                </div> : <Link href={`/admin/record/${r.id}`}>Open</Link>}
               </td>
             </tr>
           ))}

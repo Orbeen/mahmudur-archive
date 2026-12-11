@@ -38,6 +38,7 @@ export async function RecordDetails({ record: r }: { record: RecordRow }) {
         ))}
       </dl>
       <h2>Sources</h2>
+      {!sources.length && <p className="meta">Original document held in the archive's collection.</p>}
       <ul>
         {sources.map((s) => (
           <li key={s.id}>

@@ -179,3 +179,15 @@ body:has(.portal) .site-footer { padding-left:24px; text-align:center; }
 img.mark { display:block; width:140px; height:140px; object-fit:cover; padding:0; }
 button, .btn { white-space:nowrap; } .top-search button, .portal-search button { flex:none; } .top-search input { min-width:0; }
 .tr-label { font-size:.72rem; color:var(--muted); border:1px solid var(--line); padding:0 4px; border-radius:2px; white-space:nowrap; }
+
+/* Admin menu: readable tabs, current page highlighted */
+.admin-tabs { align-items:flex-end; border-bottom:2px solid var(--rule); padding-bottom:0; gap:12px; }
+.admin-nav { display:flex; flex-wrap:wrap; gap:4px; }
+.admin-nav a { padding:8px 14px; font-size:.95rem; font-weight:600; color:var(--fg); background:#f1f3f5; border:1px solid var(--line); border-bottom:0; border-radius:4px 4px 0 0; text-decoration:none; }
+.admin-nav a:visited { color:var(--fg); }
+.admin-nav a:hover { background:#e4ecfb; color:var(--accent); text-decoration:none; }
+.admin-nav a.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+.admin-tabs > .row { padding-bottom:6px; }
+.admin-tabs { flex-direction:column-reverse; align-items:stretch; border-bottom:0; gap:6px; }
+.admin-tabs > .row { justify-content:flex-end; padding-bottom:0; }
+.admin-nav { border-bottom:2px solid var(--accent); }

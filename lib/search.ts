@@ -15,7 +15,8 @@ export function buildWhere(f: Filters) {
     const p = '$' + params.length;
     where.push(`(${['title_original', 'title_en', 'outlet', 'programme', 'summary', 'publisher'].map((c) => `${N(c)} ILIKE ${p}`).join(' OR ')}
       OR EXISTS (SELECT 1 FROM record_topics rt JOIN topics t ON t.id = rt.topic_id WHERE rt.record_id = records.id AND (${N('t.name')} ILIKE ${p} OR t.name_en ILIKE ${p}))
-      OR EXISTS (SELECT 1 FROM statements s WHERE s.record_id = records.id AND s.review_status = 'approved' AND ${N('s.quote')} ILIKE ${p}))`);
+      OR EXISTS (SELECT 1 FROM statements s WHERE s.record_id = records.id AND s.review_status = 'approved' AND ${N('s.quote')} ILIKE ${p})
+      OR EXISTS (SELECT 1 FROM transcripts tr WHERE tr.record_id = records.id AND ${N('tr.text')} ILIKE ${p}))`);
   }
   if (f.type) add('record_type = ?', f.type);
   if (f.lang) add('language = ?', f.lang);

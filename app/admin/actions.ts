@@ -316,3 +316,25 @@ export async function deleteTimelineEvent(form: FormData) {
   await pool.query('DELETE FROM timeline_events WHERE id = $1', [Number(form.get('id'))]);
   revalidatePath('/admin/timeline');
 }
+
+// ---------- Wayback Machine ----------
+
+// Asks the Internet Archive to save the original URL, then stores the snapshot link as an archive source.
+export async function saveToWayback(form: FormData) {
+  const user = await requireUser('editor');
+  const id = Number(form.get('id'));
+  const { rows } = await pool.query<{ url_original: string | null; url_archive: string | null }>('SELECT url_original, url_archive FROM records WHERE id = $1', [id]);
+  const url = rows[0]?.url_original;
+  if (!url || !/^https?:\/\//.test(url)) redirect(`/admin/record/${id}?wb=nourl`);
+  let snap = '';
+  try {
+    const res = await fetch(`https://web.archive.org/save/${url}`, { redirect: 'follow', signal: AbortSignal.timeout(60000) });
+    const loc = res.headers.get('content-location');
+    snap = res.url.includes('/web/') ? res.url : loc ? `https://web.archive.org${loc}` : '';
+  } catch { /* handled below */ }
+  if (!/^https:\/\/web\.archive\.org\/web\/\d+/.test(snap)) redirect(`/admin/record/${id}?wb=fail`);
+  await pool.query('UPDATE records SET url_archive = COALESCE(url_archive, $1), updated_at = now() WHERE id = $2', [snap, id]);
+  await pool.query(`INSERT INTO sources (record_id, url, source_kind, evidence) VALUES ($1,$2,'archive','Wayback Machine snapshot')`, [id, snap]);
+  await pool.query('INSERT INTO verification_records (record_id, status, note, checked_by) VALUES ($1,$2,$3,$4)', [id, 'archived', 'Wayback snapshot saved', user.email]);
+  redirect(`/admin/record/${id}?wb=ok`);
+}

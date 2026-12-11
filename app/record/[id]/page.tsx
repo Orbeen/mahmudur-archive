@@ -5,7 +5,7 @@ import { RecordDetails } from '@/components/RecordDetails';
 import { StatementList } from '@/components/StatementList';
 import { CiteBox } from '@/components/CiteBox';
 import { citations } from '@/lib/cite';
-import { TYPE_LABELS, SITE_URL } from '@/lib/labels';
+import { TYPE_LABELS, SITE_URL, formatDate } from '@/lib/labels';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,10 +46,16 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function RecordPage({ params }: { params: Promise<{ id: string }> }) {
   const r = await getRecord((await params).id);
   if (!r) notFound();
-  const [statements, topics] = await Promise.all([
+  const [statements, topics, related] = await Promise.all([
     q<StatementRow>(`SELECT s.*, r.title_original, r.published_date, r.date_precision, r.outlet, r.url_original
       FROM statements s JOIN records r ON r.id = s.record_id WHERE s.record_id = $1 AND ${STATEMENT_PUBLIC} ORDER BY s.id`, [r.id]),
     q<Topic>('SELECT t.* FROM record_topics rt JOIN topics t ON t.id = rt.topic_id WHERE rt.record_id = $1 ORDER BY t.kind, t.sort', [r.id]),
+    // Related: other public records that share the most topics with this one.
+    q<RecordRow & { shared: number }>(`SELECT r.*, count(*)::int shared FROM record_topics a
+      JOIN record_topics b ON b.topic_id = a.topic_id AND b.record_id <> a.record_id
+      JOIN records r ON r.id = b.record_id
+      WHERE a.record_id = $1 AND ${PUBLIC_WHERE.replace(/review_status|verification_status/g, (m) => 'r.' + m)}
+      GROUP BY r.id ORDER BY shared DESC, r.published_date DESC NULLS LAST LIMIT 6`, [r.id]),
   ]);
   const c = citations(r);
   const ld = {
@@ -75,6 +81,13 @@ export default async function RecordPage({ params }: { params: Promise<{ id: str
       )}
       {statements.length > 0 && (<><h2>এই উৎস থেকে উক্তি</h2><StatementList items={statements} showRecord={false} /></>)}
       <CiteBox {...c} />
+      {related.length > 0 && (<>
+        <h2>সম্পর্কিত রেকর্ড <span className="sub">Related</span></h2>
+        <ul>{related.map((x) => (
+          <li key={x.id}><Link href={`/record/${x.id}`}>{x.title_original}</Link>{' '}
+            <span className="meta">{TYPE_LABELS[x.record_type]}{x.published_date ? ` · ${formatDate(x.published_date, x.date_precision)}` : ''}</span></li>
+        ))}</ul>
+      </>)}
     </>
   );
 }

@@ -5,11 +5,11 @@ import { requireUser, can, canEditRecord } from '@/lib/auth';
 import { RecordForm } from '@/components/RecordForm';
 import { loadRecordInit } from '@/lib/recordInit';
 import { AttachForm } from '@/components/AttachForm';
-import { deleteRecord, addCorrection, setCorrectionStatus, addStatement } from '../../../actions';
+import { deleteRecord, addCorrection, setCorrectionStatus, addStatement, saveToWayback } from '../../../actions';
 
 const day = (d: Date) => new Date(d).toISOString().slice(0, 10);
 
-export default async function RecordPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; suggested?: string; needs?: string }> }) {
+export default async function RecordPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; suggested?: string; needs?: string; wb?: string }> }) {
   const user = await requireUser();
   const editor = can(user, 'editor');
   const id = Number((await params).id);
@@ -42,6 +42,14 @@ export default async function RecordPage({ params, searchParams }: { params: Pro
           {init.sources && <><dt>sources</dt><dd style={{ whiteSpace: 'pre-wrap' }}>{init.sources}</dd></>}
         </dl>
       )}
+
+      <h2>Wayback Machine</h2>
+      {sp.wb === 'ok' && <p className="badge">Snapshot saved and added as an archive source.</p>}
+      {sp.wb === 'fail' && <p style={{ color: '#a3261b' }}>The Internet Archive did not return a snapshot. Try again later.</p>}
+      {sp.wb === 'nourl' && <p style={{ color: '#a3261b' }}>This record has no original URL to archive.</p>}
+      {r.url_archive ? <p className="meta">Archived copy: <a href={r.url_archive} target="_blank" rel="noopener noreferrer">{r.url_archive}</a></p>
+        : <p className="meta">No archived copy yet.</p>}
+      {editor && r.url_original && <form action={saveToWayback}><input type="hidden" name="id" value={id} /><button className="secondary">Save a snapshot to the Wayback Machine</button></form>}
 
       <h2>Documents</h2>
       {!files.length && <p className="meta">No uploaded files.</p>}

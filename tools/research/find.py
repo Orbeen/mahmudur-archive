@@ -199,7 +199,7 @@ def amardesh(start, end):
                 cap = final.replace("id_/", "/")
                 found += 1
                 yield {
-                    "record_type": "newspaper_column" if by_him and sname == "সম্পাদকীয়" else "newspaper_article",
+                    "record_type": "newspaper_column" if by_him else "newspaper_article",
                     "title_original": title,
                     "language": "bn",
                     "published_date": d.isoformat(),

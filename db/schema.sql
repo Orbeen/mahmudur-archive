@@ -155,3 +155,26 @@ CREATE TABLE IF NOT EXISTS corrections (
   decided_by    TEXT,
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- ---------- Duplicate checks ----------
+-- Same link written differently (http/https, www, m., trailing /, utm/fbclid, #fragment, youtu.be) compares equal.
+CREATE OR REPLACE FUNCTION norm_url(u TEXT) RETURNS TEXT LANGUAGE plpgsql IMMUTABLE AS $$
+DECLARE x TEXT; host TEXT;
+BEGIN
+  IF u IS NULL OR btrim(u) = '' THEN RETURN NULL; END IF;
+  x := split_part(btrim(u), '#', 1);
+  x := regexp_replace(x, '^[a-zA-Z]+://', '');
+  host := lower(split_part(x, '/', 1));
+  host := regexp_replace(host, '^(www|m|mobile)\.', '');
+  x := host || substr(x, length(split_part(x, '/', 1)) + 1);
+  x := regexp_replace(x, '^youtu\.be/([A-Za-z0-9_-]+)\??', 'youtube.com/watch?v=\1&');
+  x := regexp_replace(x, '([?&])(utm_[^&]*|fbclid=[^&]*|si=[^&]*|feature=[^&]*)', '\1', 'g');
+  x := regexp_replace(x, '[?&]+$', '');
+  x := regexp_replace(x, '&&+', '&', 'g');
+  x := regexp_replace(x, '\?&', '?');
+  RETURN rtrim(x, '/');
+END $$;
+CREATE INDEX IF NOT EXISTS records_url_norm_idx ON records (norm_url(url_original));
+CREATE INDEX IF NOT EXISTS sources_url_norm_idx ON sources (norm_url(url));
+ALTER TABLE attachments ADD COLUMN IF NOT EXISTS sha256 TEXT;
+CREATE INDEX IF NOT EXISTS attachments_sha_idx ON attachments (sha256);

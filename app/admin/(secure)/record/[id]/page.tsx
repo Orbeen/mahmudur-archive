@@ -45,8 +45,8 @@ export default async function RecordPage({ params, searchParams }: { params: Pro
 
       <h2>Documents</h2>
       {!files.length && <p className="meta">No uploaded files.</p>}
-      <ul>{files.map((f) => (
-        <li key={f.id}><a href={`/files/${f.id}`} target="_blank">{f.filename}</a> <span className="meta">({Math.ceil(f.size_bytes / 1024)} KB, {f.uploaded_by}, {day(f.created_at)})</span></li>
+      <ul>{files.map((f, i) => (
+        <li key={f.id}><b>v{i + 1}</b> <a href={`/files/${f.id}`} target="_blank">{f.filename}</a> <span className="meta">({Math.ceil(f.size_bytes / 1024)} KB, {f.uploaded_by}, {day(f.created_at)})</span></li>
       ))}</ul>
       <AttachForm id={id} />
 

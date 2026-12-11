@@ -24,8 +24,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Link href="/">খুঁজুন</Link>
             <Link href="/topics">বিষয়</Link>
             <Link href="/timeline">টাইমলাইন</Link>
+            <Link href="/books">বই</Link>
             <Link href="/stats">পরিসংখ্যান</Link>
-            <Link href="/about">পরিচিতি</Link>
+            <Link href="/about">জীবনী</Link>
             <Link href="/method">পদ্ধতি</Link>
             <Link href="/admin/login" className="btn secondary">Login</Link>
             <a href="/auth/google" className="btn">Register</a>

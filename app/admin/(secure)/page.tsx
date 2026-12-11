@@ -43,7 +43,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                 <div className="meta">{TYPE_LABELS[r.record_type]} · {formatDate(r.published_date, r.date_precision)} · {r.outlet} · added by {r.added_by}</div>
               </td>
               <td><span className={`badge ${r.verification_status}`}>{VERIFICATION_LABELS[r.verification_status]}</span></td>
-              <td style={{ maxWidth: 260, wordBreak: 'break-all' }}>{r.src ? <a href={r.src} target="_blank" rel="noopener noreferrer">{r.src}</a> : <span className="meta">Uploaded document</span>}</td>
+              <td style={{ maxWidth: 420, wordBreak: 'break-all' }}>{r.src ? <a href={r.src} target="_blank" rel="noopener noreferrer">{r.src}</a> : <span className="meta">Uploaded document</span>}</td>
               <td>
                 {editor ? <div className="row">
                   {status !== 'approved' && (

@@ -88,3 +88,6 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 .topics-pick { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
 .topics-pick label { width: auto; font-size: .95em; }
 .topics-pick input { width: auto; }
+
+/* Admin pages use the full screen width */
+main:has(.admin-wide) { max-width: none; padding-inline: 32px; }

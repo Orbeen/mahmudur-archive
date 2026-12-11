@@ -2,7 +2,7 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { pool } from '@/lib/db';
-import { checkPassword, startSession, endSession, requireAdmin, requireOwner } from '@/lib/auth';
+import { checkPassword, startSession, endSession, requireUser, can, canEditRecord, ownerEmail } from '@/lib/auth';
 
 export async function login(_: unknown, form: FormData) {
   if (!checkPassword(String(form.get('password') ?? ''))) return { error: 'Wrong password' };
@@ -15,8 +15,10 @@ export async function logout() {
   redirect('/admin/login');
 }
 
+// ---------- Records ----------
+
 export async function setReview(form: FormData) {
-  const user = await requireAdmin();
+  const user = await requireUser('editor');
   const id = Number(form.get('id'));
   const status = String(form.get('status'));
   if (!['pending', 'approved', 'rejected'].includes(status)) throw new Error('bad status');
@@ -38,17 +40,35 @@ function parseSources(text: string) {
   });
 }
 
+type Upload = { url: string; name: string; size: number };
+const BLOB_URL = /^https:\/\/[a-z0-9]+\.(private|public)\.blob\.vercel-storage\.com\//;
+function parseUploads(raw: FormDataEntryValue | null): Upload[] {
+  if (!raw) return [];
+  const list = JSON.parse(String(raw)) as Upload[];
+  if (!Array.isArray(list) || list.some((u) => !BLOB_URL.test(u.url))) throw new Error('Bad upload');
+  return list;
+}
+
 export async function saveRecord(_: unknown, form: FormData) {
-  const user = await requireAdmin();
+  const user = await requireUser();
   const id = Number(form.get('id')) || null;
+  if (id) {
+    const { rows } = await pool.query('SELECT added_by, review_status FROM records WHERE id = $1', [id]);
+    if (!rows[0] || !canEditRecord(user, rows[0])) return { error: 'You cannot edit this record.' };
+  }
   const vals = FIELDS.map((f) => {
     const v = String(form.get(f) ?? '').trim();
     if (!v) return null;
     return f === 'page_count' ? Number(v) || null : v;
   });
+  // Only editors and admins can approve or reject.
+  if (!can(user, 'editor')) vals[FIELDS.indexOf('review_status')] = 'pending';
   const sources = parseSources(String(form.get('sources') ?? ''));
+  const uploads = parseUploads(form.get('uploads'));
+  const { rows: had } = id ? await pool.query('SELECT 1 FROM attachments WHERE record_id = $1 LIMIT 1', [id]) : { rows: [] };
   if (!vals[1]) return { error: 'Original title is required.' };
-  if (!sources.length || sources.some((s) => !/^https?:\/\//.test(s.url))) return { error: 'At least one valid source URL is required.' };
+  if (sources.some((s) => !/^https?:\/\//.test(s.url))) return { error: 'Every source line must start with a valid URL.' };
+  if (!sources.length && !uploads.length && !had.length) return { error: 'Add at least one source URL or upload the document.' };
   const topics = String(form.get('topics') ?? '').split(',').map((t) => t.trim()).filter(Boolean);
 
   const c = await pool.connect();
@@ -64,6 +84,7 @@ export async function saveRecord(_: unknown, form: FormData) {
       recId = rows[0].id;
     }
     for (const s of sources) await c.query('INSERT INTO sources (record_id, url, source_kind, evidence) VALUES ($1,$2,$3,$4)', [recId, s.url, s.kind, s.evidence]);
+    for (const u of uploads) await c.query('INSERT INTO attachments (record_id, blob_url, filename, size_bytes, uploaded_by) VALUES ($1,$2,$3,$4,$5)', [recId, u.url, u.name, u.size, user.email]);
     for (const t of topics) {
       const { rows } = await c.query('INSERT INTO topics (name) VALUES ($1) ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name RETURNING id', [t]);
       await c.query('INSERT INTO record_topics VALUES ($1,$2) ON CONFLICT DO NOTHING', [recId, rows[0].id]);
@@ -84,26 +105,85 @@ export async function saveRecord(_: unknown, form: FormData) {
   redirect(`/admin/record/${recId}?saved=1`);
 }
 
+export async function addAttachments(form: FormData) {
+  const user = await requireUser();
+  const id = Number(form.get('id'));
+  for (const u of parseUploads(form.get('uploads')))
+    await pool.query('INSERT INTO attachments (record_id, blob_url, filename, size_bytes, uploaded_by) VALUES ($1,$2,$3,$4,$5)', [id, u.url, u.name, u.size, user.email]);
+  revalidatePath(`/admin/record/${id}`);
+}
+
 export async function deleteRecord(form: FormData) {
-  await requireAdmin();
+  await requireUser('editor');
   await pool.query('DELETE FROM records WHERE id = $1', [Number(form.get('id'))]);
   redirect('/admin');
 }
 
+// ---------- Tips and corrections ----------
+
+export async function addTip(form: FormData) {
+  const user = await requireUser();
+  const url = String(form.get('url') ?? '').trim() || null;
+  const note = String(form.get('note') ?? '').trim();
+  if (!note || (url && !/^https?:\/\//.test(url))) throw new Error('Note is required; link must start with http');
+  await pool.query('INSERT INTO tips (url, note, submitted_by) VALUES ($1,$2,$3)', [url, note, user.email]);
+  redirect('/admin/tips?sent=1');
+}
+
+export async function setTipStatus(form: FormData) {
+  const user = await requireUser('editor');
+  const status = String(form.get('status'));
+  if (!['open', 'done', 'dismissed'].includes(status)) throw new Error('bad status');
+  await pool.query('UPDATE tips SET status = $1, decided_by = $2 WHERE id = $3', [status, user.email, Number(form.get('id'))]);
+  revalidatePath('/admin/tips');
+}
+
+export async function addCorrection(form: FormData) {
+  const user = await requireUser();
+  const id = Number(form.get('id'));
+  const suggestion = String(form.get('suggestion') ?? '').trim();
+  const evidence = String(form.get('evidence_url') ?? '').trim() || null;
+  if (!suggestion || (evidence && !/^https?:\/\//.test(evidence))) throw new Error('Suggestion is required; link must start with http');
+  await pool.query('INSERT INTO corrections (record_id, suggestion, evidence_url, submitted_by) VALUES ($1,$2,$3,$4)', [id, suggestion, evidence, user.email]);
+  redirect(`/admin/record/${id}?suggested=1`);
+}
+
+export async function setCorrectionStatus(form: FormData) {
+  const user = await requireUser('editor');
+  const status = String(form.get('status'));
+  if (!['accepted', 'rejected'].includes(status)) throw new Error('bad status');
+  await pool.query('UPDATE corrections SET status = $1, decided_by = $2 WHERE id = $3', [status, user.email, Number(form.get('id'))]);
+  revalidatePath('/admin');
+}
+
+// ---------- Team (admins only) ----------
+
+const ROLES = ['admin', 'editor', 'member'];
+
 export async function setMemberStatus(form: FormData) {
-  await requireOwner();
+  await requireUser('admin');
   const status = String(form.get('status'));
   if (!['approved', 'removed', 'pending'].includes(status)) throw new Error('bad status');
-  await pool.query('UPDATE team_members SET status = $1, decided_at = now() WHERE id = $2', [status, Number(form.get('id'))]);
+  await pool.query('UPDATE team_members SET status = $1, decided_at = now() WHERE id = $2 AND email <> $3',
+    [status, Number(form.get('id')), ownerEmail()]);
+  revalidatePath('/admin/team');
+}
+
+export async function setMemberRole(form: FormData) {
+  await requireUser('admin');
+  const role = String(form.get('role'));
+  if (!ROLES.includes(role)) throw new Error('bad role');
+  await pool.query('UPDATE team_members SET role = $1 WHERE id = $2 AND email <> $3', [role, Number(form.get('id')), ownerEmail()]);
   revalidatePath('/admin/team');
 }
 
 export async function addMember(form: FormData) {
-  await requireOwner();
+  await requireUser('admin');
   const email = String(form.get('email') ?? '').trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Invalid email');
+  const role = String(form.get('role') ?? 'member');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !ROLES.includes(role)) throw new Error('Invalid email or role');
   await pool.query(
-    `INSERT INTO team_members (email, status, decided_at) VALUES ($1, 'approved', now())
-     ON CONFLICT (email) DO UPDATE SET status = 'approved', decided_at = now()`, [email]);
+    `INSERT INTO team_members (email, status, role, decided_at) VALUES ($1, 'approved', $2, now())
+     ON CONFLICT (email) DO UPDATE SET status = 'approved', role = $2, decided_at = now()`, [email, role]);
   revalidatePath('/admin/team');
 }

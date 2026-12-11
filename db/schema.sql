@@ -114,3 +114,44 @@ CREATE TABLE IF NOT EXISTS team_members (
   created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
   decided_at   TIMESTAMPTZ
 );
+
+-- Roles: admin (manage team + everything), editor (approve records), member (add/suggest; all pending).
+ALTER TABLE team_members ADD COLUMN IF NOT EXISTS role TEXT NOT NULL DEFAULT 'member';
+DO $$ BEGIN
+  ALTER TABLE team_members ADD CONSTRAINT team_members_role_chk CHECK (role IN ('admin','editor','member'));
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+-- Files (PDF, scans, docs) uploaded to the private Vercel Blob store. Never shown publicly.
+CREATE TABLE IF NOT EXISTS attachments (
+  id           SERIAL PRIMARY KEY,
+  record_id    INT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+  blob_url     TEXT NOT NULL,
+  filename     TEXT NOT NULL,
+  size_bytes   BIGINT,
+  uploaded_by  TEXT NOT NULL,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS attachments_record_idx ON attachments (record_id);
+
+-- Quick tips from team: a link and/or a note for editors to turn into records.
+CREATE TABLE IF NOT EXISTS tips (
+  id            SERIAL PRIMARY KEY,
+  url           TEXT,
+  note          TEXT NOT NULL,
+  submitted_by  TEXT NOT NULL,
+  status        TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','done','dismissed')),
+  decided_by    TEXT,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Suggested corrections to an existing record.
+CREATE TABLE IF NOT EXISTS corrections (
+  id            SERIAL PRIMARY KEY,
+  record_id     INT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+  suggestion    TEXT NOT NULL,
+  evidence_url  TEXT,
+  submitted_by  TEXT NOT NULL,
+  status        TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','accepted','rejected')),
+  decided_by    TEXT,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);

@@ -178,3 +178,4 @@ body:has(.portal) .site-footer { padding-left:24px; text-align:center; }
 .wrap main { overflow-wrap:anywhere; }
 img.mark { display:block; width:140px; height:140px; object-fit:cover; padding:0; }
 button, .btn { white-space:nowrap; } .top-search button, .portal-search button { flex:none; } .top-search input { min-width:0; }
+.tr-label { font-size:.72rem; color:var(--muted); border:1px solid var(--line); padding:0 4px; border-radius:2px; white-space:nowrap; }

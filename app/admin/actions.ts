@@ -331,7 +331,17 @@ export async function saveToWayback(form: FormData) {
     const res = await fetch(`https://web.archive.org/save/${url}`, { redirect: 'follow', signal: AbortSignal.timeout(60000) });
     const loc = res.headers.get('content-location');
     snap = res.url.includes('/web/') ? res.url : loc ? `https://web.archive.org${loc}` : '';
-  } catch { /* handled below */ }
+  } catch { /* fall back to the availability API below */ }
+  // Anonymous saves often return a "saving…" page instead of a redirect, so fall back to the
+  // official availability API, which returns the newest existing snapshot.
+  if (!/^https:\/\/web\.archive\.org\/web\/\d+/.test(snap)) {
+    try {
+      const a = await fetch(`https://archive.org/wayback/available?url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(20000) });
+      const j = await a.json() as { archived_snapshots?: { closest?: { available?: boolean; url?: string } } };
+      const c = j.archived_snapshots?.closest;
+      if (c?.available && c.url) snap = c.url.replace(/^http:/, 'https:');
+    } catch { /* handled below */ }
+  }
   if (!/^https:\/\/web\.archive\.org\/web\/\d+/.test(snap)) redirect(`/admin/record/${id}?wb=fail`);
   await pool.query('UPDATE records SET url_archive = COALESCE(url_archive, $1), updated_at = now() WHERE id = $2', [snap, id]);
   await pool.query(`INSERT INTO sources (record_id, url, source_kind, evidence) VALUES ($1,$2,'archive','Wayback Machine snapshot')`, [id, snap]);

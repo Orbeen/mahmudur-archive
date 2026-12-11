@@ -22,7 +22,7 @@ export default async function Books() {
         {books.map((b) => (
           <article key={b.id} className="book-card">
             <h3><Link href={`/record/${b.id}`}>{b.title_original}</Link></h3>
-            {b.title_en && <div className="meta">{b.title_en}</div>}
+            {b.title_en && <div className="meta">{b.title_en} <span className="tr-label">অনুবাদ · translation</span></div>}
             <div className="meta">
               {[b.publisher || b.outlet, b.published_date ? formatDate(b.published_date, b.date_precision) : null, b.edition, b.page_count ? `${b.page_count} পৃষ্ঠা` : null, b.isbn ? `ISBN ${b.isbn}` : null].filter(Boolean).join(' · ')}
             </div>

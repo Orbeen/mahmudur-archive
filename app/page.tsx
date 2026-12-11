@@ -10,11 +10,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<Fil
   const sp = await searchParams;
   if (Object.keys(sp).length === 0) return <Portal />;
   const page = Math.max(1, Number(sp.page) || 1);
-  const { sql, params } = buildWhere(sp);
+  const { sql, params, rank } = buildWhere(sp);
 
   const [rows, [{ total }], counts, years, outlets, topics] = await Promise.all([
     q<RecordRow>(`SELECT * FROM records WHERE ${sql}
-      ORDER BY published_date DESC NULLS LAST, id DESC LIMIT ${PAGE_SIZE} OFFSET ${(page - 1) * PAGE_SIZE}`, params),
+      ORDER BY ${rank} DESC, published_date DESC NULLS LAST, id DESC LIMIT ${PAGE_SIZE} OFFSET ${(page - 1) * PAGE_SIZE}`, params),
     q<{ total: number }>(`SELECT count(*)::int AS total FROM records WHERE ${sql}`, params),
     q<{ record_type: string; n: number }>(`SELECT record_type, count(*)::int n FROM records WHERE ${PUBLIC_WHERE} GROUP BY 1 ORDER BY 2 DESC`),
     q<{ y: number }>(`SELECT DISTINCT EXTRACT(YEAR FROM published_date)::int y FROM records WHERE ${PUBLIC_WHERE} AND published_date IS NOT NULL ORDER BY 1 DESC`),

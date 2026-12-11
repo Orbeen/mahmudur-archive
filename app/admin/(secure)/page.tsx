@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { q, type RecordRow } from '@/lib/db';
 import { TYPE_LABELS, VERIFICATION_LABELS, formatDate } from '@/lib/labels';
 import { setReview } from '../actions';
+import { ApproveButton } from '@/components/ApproveButton';
 import { requireUser, can } from '@/lib/auth';
 
 export default async function AdminHome({ searchParams }: { searchParams: Promise<{ status?: string; type?: string; q?: string }> }) {
@@ -46,7 +47,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
               <td>
                 {editor ? <div className="row">
                   {status !== 'approved' && (
-                    <form action={setReview}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="approved" /><button>Approve</button></form>
+                    <ApproveButton id={r.id} returnTo={`/admin?${new URLSearchParams({ status, ...(sp.type ? { type: sp.type } : {}), ...(sp.q ? { q: sp.q } : {}) })}`} />
                   )}
                   {status !== 'rejected' && (
                     <form action={setReview}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="rejected" /><button className="danger">Reject</button></form>

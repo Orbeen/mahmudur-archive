@@ -2,11 +2,11 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { pool } from '@/lib/db';
-import { checkPassword, startSession, endSession, requireAdmin } from '@/lib/auth';
+import { checkPassword, startSession, endSession, requireAdmin, requireOwner } from '@/lib/auth';
 
 export async function login(_: unknown, form: FormData) {
   if (!checkPassword(String(form.get('password') ?? ''))) return { error: 'Wrong password' };
-  await startSession();
+  await startSession('owner');
   redirect('/admin');
 }
 
@@ -16,13 +16,13 @@ export async function logout() {
 }
 
 export async function setReview(form: FormData) {
-  await requireAdmin();
+  const user = await requireAdmin();
   const id = Number(form.get('id'));
   const status = String(form.get('status'));
   if (!['pending', 'approved', 'rejected'].includes(status)) throw new Error('bad status');
   await pool.query('UPDATE records SET review_status = $1, updated_at = now() WHERE id = $2', [status, id]);
   await pool.query('INSERT INTO verification_records (record_id, status, note, checked_by) VALUES ($1,$2,$3,$4)',
-    [id, status, 'Review decision', 'admin']);
+    [id, status, 'Review decision', user.email]);
   revalidatePath('/admin');
 }
 
@@ -39,7 +39,7 @@ function parseSources(text: string) {
 }
 
 export async function saveRecord(_: unknown, form: FormData) {
-  await requireAdmin();
+  const user = await requireAdmin();
   const id = Number(form.get('id')) || null;
   const vals = FIELDS.map((f) => {
     const v = String(form.get(f) ?? '').trim();
@@ -60,7 +60,7 @@ export async function saveRecord(_: unknown, form: FormData) {
       await c.query('DELETE FROM sources WHERE record_id = $1', [id]);
       await c.query('DELETE FROM record_topics WHERE record_id = $1', [id]);
     } else {
-      const { rows } = await c.query(`INSERT INTO records (${FIELDS.join(',')}, added_by) VALUES (${FIELDS.map((_, i) => '$' + (i + 1)).join(',')}, 'admin') RETURNING id`, vals);
+      const { rows } = await c.query(`INSERT INTO records (${FIELDS.join(',')}, added_by) VALUES (${FIELDS.map((_, i) => '$' + (i + 1)).join(',')}, $${FIELDS.length + 1}) RETURNING id`, [...vals, user.email]);
       recId = rows[0].id;
     }
     for (const s of sources) await c.query('INSERT INTO sources (record_id, url, source_kind, evidence) VALUES ($1,$2,$3,$4)', [recId, s.url, s.kind, s.evidence]);
@@ -71,7 +71,7 @@ export async function saveRecord(_: unknown, form: FormData) {
     const note = String(form.get('note') ?? '').trim();
     if (note) await c.query('INSERT INTO research_notes (record_id, note) VALUES ($1,$2)', [recId, note]);
     await c.query('INSERT INTO verification_records (record_id, status, note, checked_by) VALUES ($1,$2,$3,$4)',
-      [recId, vals[FIELDS.indexOf('verification_status')] ?? 'unverified', id ? 'Edited' : 'Created', 'admin']);
+      [recId, vals[FIELDS.indexOf('verification_status')] ?? 'unverified', id ? 'Edited' : 'Created', user.email]);
     await c.query('COMMIT');
   } catch (e) {
     await c.query('ROLLBACK');
@@ -88,4 +88,12 @@ export async function deleteRecord(form: FormData) {
   await requireAdmin();
   await pool.query('DELETE FROM records WHERE id = $1', [Number(form.get('id'))]);
   redirect('/admin');
+}
+
+export async function setMemberStatus(form: FormData) {
+  await requireOwner();
+  const status = String(form.get('status'));
+  if (!['approved', 'removed', 'pending'].includes(status)) throw new Error('bad status');
+  await pool.query('UPDATE team_members SET status = $1, decided_at = now() WHERE id = $2', [status, Number(form.get('id'))]);
+  revalidatePath('/admin/team');
 }

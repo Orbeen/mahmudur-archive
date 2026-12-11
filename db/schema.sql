@@ -104,3 +104,13 @@ CREATE TABLE IF NOT EXISTS research_notes (
   note        TEXT NOT NULL,
   created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Team members who sign in with Google. The owner (OWNER_EMAIL) approves them.
+CREATE TABLE IF NOT EXISTS team_members (
+  id           SERIAL PRIMARY KEY,
+  email        TEXT NOT NULL UNIQUE,
+  name         TEXT,
+  status       TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','removed')),
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  decided_at   TIMESTAMPTZ
+);

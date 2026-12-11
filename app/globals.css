@@ -81,3 +81,10 @@ table.bars td.n { width:60px; text-align:right; font-variant-numeric:tabular-num
 .prose { max-width:720px; }
 a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 @media (max-width:600px){ .cite-row { grid-template-columns:1fr; } table.bars th { width:45%; } }
+
+/* Approve popup */
+.approve-dialog { width: min(1000px, 96vw); max-height: 92vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; }
+.approve-dialog::backdrop { background: rgba(0,0,0,.45); }
+.topics-pick { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.topics-pick label { width: auto; font-size: .95em; }
+.topics-pick input { width: auto; }

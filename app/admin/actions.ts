@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { pool } from '@/lib/db';
 import { findLinkDup, findFileDup } from '@/lib/dup';
+import { loadRecordInit, allTopics } from '@/lib/recordInit';
 import { checkPassword, startSession, endSession, requireUser, can, canEditRecord, ownerEmail } from '@/lib/auth';
 
 export async function login(_: unknown, form: FormData) {
@@ -18,11 +19,24 @@ export async function logout() {
 
 // ---------- Records ----------
 
+// Data for the Approve popup in the review queue.
+export async function getApprovalData(id: number) {
+  await requireUser('editor');
+  const [loaded, topics] = await Promise.all([loadRecordInit(id), allTopics()]);
+  if (!loaded) throw new Error('Record not found');
+  return { init: loaded.init, topics: topics.map((t) => ({ id: t.id, name: t.name })) };
+}
+
 export async function setReview(form: FormData) {
   const user = await requireUser('editor');
   const id = Number(form.get('id'));
   const status = String(form.get('status'));
   if (!['pending', 'approved', 'rejected'].includes(status)) throw new Error('bad status');
+  if (status === 'approved') {
+    const { rows } = await pool.query(`SELECT published_date IS NOT NULL AS dated,
+      EXISTS (SELECT 1 FROM record_topics WHERE record_id = $1) AS tagged FROM records WHERE id = $1`, [id]);
+    if (!rows[0]?.dated || !rows[0]?.tagged) redirect(`/admin/record/${id}?needs=1`);
+  }
   await pool.query('UPDATE records SET review_status = $1, updated_at = now() WHERE id = $2', [status, id]);
   await pool.query('INSERT INTO verification_records (record_id, status, note, checked_by) VALUES ($1,$2,$3,$4)',
     [id, status, 'Review decision', user.email]);
@@ -79,7 +93,12 @@ export async function saveRecord(_: unknown, form: FormData) {
   const fileDup = await fileDupError(uploads);
   if (fileDup) return { error: fileDup };
   if (!sources.length && !uploads.length && !had.length) return { error: 'Add at least one source URL or upload the document.' };
-  const topics = String(form.get('topics') ?? '').split(',').map((t) => t.trim().normalize('NFC')).filter(Boolean);
+  const topics = form.getAll('topic').map((t) => String(t).trim().normalize('NFC')).filter(Boolean);
+  // Approving needs what the public pages sort by: type, date and at least one topic.
+  if (vals[FIELDS.indexOf('review_status')] === 'approved') {
+    const missing = [!vals[0] && 'type', !vals[FIELDS.indexOf('published_date')] && 'published date', !topics.length && 'at least one topic'].filter(Boolean);
+    if (missing.length) return { error: `To approve, fill in: ${missing.join(', ')}.` };
+  }
   // Topics are a controlled list (admins add new ones at /admin/topics).
   const { rows: known } = await pool.query<{ id: number; name: string }>('SELECT id, name FROM topics WHERE name = ANY($1)', [topics]);
   const unknown = topics.filter((t) => !known.some((k) => k.name === t));
@@ -113,7 +132,8 @@ export async function saveRecord(_: unknown, form: FormData) {
     c.release();
   }
   revalidatePath('/admin');
-  redirect(`/admin/record/${recId}?saved=1`);
+  const back = String(form.get('return_to') ?? '');
+  redirect(back.startsWith('/admin') && !back.startsWith('//') ? back : `/admin/record/${recId}?saved=1`);
 }
 
 export async function addAttachments(form: FormData) {

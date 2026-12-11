@@ -1,6 +1,10 @@
 import './globals.css';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { Noto_Serif_Bengali, Noto_Sans_Bengali } from 'next/font/google';
+
+const serif = Noto_Serif_Bengali({ subsets: ['bengali', 'latin'], weight: ['400', '600', '700'], variable: '--font-serif', display: 'swap' });
+const sans = Noto_Sans_Bengali({ subsets: ['bengali', 'latin'], weight: ['400', '600'], variable: '--font-sans', display: 'swap' });
 
 export const metadata = {
   title: 'Mahmudur Rahman Digital Archive | মাহমুদুর রহমান ডিজিটাল আর্কাইভ',
@@ -9,7 +13,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="bn">
+    <html lang="bn" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <header className="site-header">
           <Link href="/" className="brand">
@@ -17,9 +21,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <span className="brand-en">Mahmudur Rahman Digital Archive</span>
           </Link>
           <nav>
-            <Link href="/">Search</Link>
-            <Link href="/about">About</Link>
-            <Link href="/privacy">Privacy</Link>
+            <Link href="/">খুঁজুন</Link>
+            <Link href="/topics">বিষয়</Link>
+            <Link href="/timeline">টাইমলাইন</Link>
+            <Link href="/stats">পরিসংখ্যান</Link>
+            <Link href="/about">পরিচিতি</Link>
+            <Link href="/method">পদ্ধতি</Link>
             <Link href="/admin/login" className="btn secondary">Login</Link>
             <a href="/auth/google" className="btn">Register</a>
           </nav>
@@ -27,6 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main>{children}</main>
         <footer className="site-footer">
           Every record links to its original source. Only records verified and approved by the archive editor are shown.
+          <div><Link href="/method">পদ্ধতি ও নীতি</Link> · <Link href="/privacy">Privacy</Link></div>
         </footer>
       </body>
     </html>

@@ -178,3 +178,67 @@ CREATE INDEX IF NOT EXISTS records_url_norm_idx ON records (norm_url(url_origina
 CREATE INDEX IF NOT EXISTS sources_url_norm_idx ON sources (norm_url(url));
 ALTER TABLE attachments ADD COLUMN IF NOT EXISTS sha256 TEXT;
 CREATE INDEX IF NOT EXISTS attachments_sha_idx ON attachments (sha256);
+
+-- ---------- Phase 1: taxonomy, statements, timeline ----------
+-- Topics are a controlled vocabulary on three axes: topic, person, org.
+-- `name` stays the Bangla name (unique key used by imports and the record form).
+ALTER TABLE topics ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'topic';
+ALTER TABLE topics ADD COLUMN IF NOT EXISTS name_en TEXT;
+ALTER TABLE topics ADD COLUMN IF NOT EXISTS slug TEXT;
+ALTER TABLE topics ADD COLUMN IF NOT EXISTS sort INT NOT NULL DEFAULT 100;
+ALTER TABLE topics ADD COLUMN IF NOT EXISTS description TEXT;
+DO $$ BEGIN
+  ALTER TABLE topics ADD CONSTRAINT topics_kind_chk CHECK (kind IN ('topic','person','org'));
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+CREATE UNIQUE INDEX IF NOT EXISTS topics_slug_uq ON topics (slug) WHERE slug IS NOT NULL;
+UPDATE topics SET slug = 't' || id WHERE slug IS NULL;
+
+-- Exact quotations from a record. Never paraphrased. Shown publicly only when the
+-- statement is approved and verified/partially verified AND its record is public.
+CREATE TABLE IF NOT EXISTS statements (
+  id                  SERIAL PRIMARY KEY,
+  record_id           INT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+  quote               TEXT NOT NULL,             -- exact words, original language
+  locator             TEXT,                      -- paragraph no., page, or video timestamp
+  context             TEXT,                      -- neutral note on what the passage is responding to
+  verification_status TEXT NOT NULL DEFAULT 'unverified' CHECK (verification_status IN (
+    'verified','partially_verified','unverified','source_unavailable','duplicate')),
+  review_status       TEXT NOT NULL DEFAULT 'pending' CHECK (review_status IN ('pending','approved','rejected')),
+  added_by            TEXT NOT NULL DEFAULT 'claude',
+  created_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at          TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS statements_record_idx ON statements (record_id);
+CREATE UNIQUE INDEX IF NOT EXISTS statements_uq ON statements (record_id, md5(quote));
+CREATE TABLE IF NOT EXISTS statement_topics (
+  statement_id INT NOT NULL REFERENCES statements(id) ON DELETE CASCADE,
+  topic_id     INT NOT NULL REFERENCES topics(id) ON DELETE CASCADE,
+  PRIMARY KEY (statement_id, topic_id)
+);
+
+-- Life timeline. Every event needs at least one source; public only when approved
+-- and verified/partially verified.
+CREATE TABLE IF NOT EXISTS timeline_events (
+  id                  SERIAL PRIMARY KEY,
+  event_date          DATE NOT NULL,
+  date_precision      TEXT NOT NULL DEFAULT 'day' CHECK (date_precision IN ('day','month','year')),
+  title               TEXT NOT NULL,
+  description         TEXT,
+  category            TEXT NOT NULL DEFAULT 'career' CHECK (category IN (
+    'personal','education','career','journalism','legal','political','publication','other')),
+  verification_status TEXT NOT NULL DEFAULT 'unverified' CHECK (verification_status IN (
+    'verified','partially_verified','unverified','source_unavailable','duplicate')),
+  review_status       TEXT NOT NULL DEFAULT 'pending' CHECK (review_status IN ('pending','approved','rejected')),
+  added_by            TEXT NOT NULL DEFAULT 'claude',
+  created_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at          TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS timeline_events_uq ON timeline_events (event_date, md5(title));
+CREATE TABLE IF NOT EXISTS timeline_sources (
+  id          SERIAL PRIMARY KEY,
+  event_id    INT NOT NULL REFERENCES timeline_events(id) ON DELETE CASCADE,
+  url         TEXT NOT NULL,
+  evidence    TEXT,
+  accessed_at DATE NOT NULL DEFAULT CURRENT_DATE
+);
+CREATE INDEX IF NOT EXISTS timeline_sources_event_idx ON timeline_sources (event_id);

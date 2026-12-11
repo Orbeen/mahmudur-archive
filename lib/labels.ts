@@ -35,3 +35,12 @@ export function formatDate(d: Date | null, precision: string) {
   if (precision === 'unknown') return 'Date not stated';
   return iso;
 }
+
+export const TOPIC_KIND_LABELS: Record<string, string> = { topic: 'বিষয়', person: 'ব্যক্তি', org: 'দল ও প্রতিষ্ঠান' };
+
+export const TIMELINE_CATEGORY_LABELS: Record<string, string> = {
+  personal: 'ব্যক্তিগত', education: 'শিক্ষা', career: 'কর্মজীবন', journalism: 'সাংবাদিকতা',
+  legal: 'মামলা ও কারাবাস', political: 'রাজনৈতিক', publication: 'প্রকাশনা', other: 'অন্যান্য',
+};
+
+export const SITE_URL = (process.env.SITE_URL ?? 'https://mahmudur-archive.vercel.app').replace(/\/$/, '');

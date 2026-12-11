@@ -1,9 +1,10 @@
 import { notFound } from 'next/navigation';
-import { q, type RecordRow } from '@/lib/db';
+import { q, type RecordRow, type Topic } from '@/lib/db';
+import { VERIFICATION_LABELS } from '@/lib/labels';
 import { requireUser, can, canEditRecord } from '@/lib/auth';
 import { RecordForm } from '@/components/RecordForm';
 import { AttachForm } from '@/components/AttachForm';
-import { deleteRecord, addCorrection, setCorrectionStatus } from '../../../actions';
+import { deleteRecord, addCorrection, setCorrectionStatus, addStatement } from '../../../actions';
 
 const day = (d: Date) => new Date(d).toISOString().slice(0, 10);
 
@@ -14,13 +15,17 @@ export default async function RecordPage({ params, searchParams }: { params: Pro
   const sp = await searchParams;
   const [r] = await q<RecordRow>('SELECT * FROM records WHERE id = $1', [id]);
   if (!r) notFound();
-  const [sources, topics, notes, history, files, corrections] = await Promise.all([
+  const [sources, topics, notes, history, files, corrections, statements, allTopics] = await Promise.all([
     q<{ url: string; source_kind: string; evidence: string | null }>('SELECT * FROM sources WHERE record_id = $1 ORDER BY id', [id]),
     q<{ name: string }>('SELECT t.name FROM record_topics rt JOIN topics t ON t.id = rt.topic_id WHERE rt.record_id = $1', [id]),
     q<{ note: string; created_at: Date }>('SELECT note, created_at FROM research_notes WHERE record_id = $1 ORDER BY id', [id]),
     q<{ status: string; note: string; checked_by: string; checked_at: Date }>('SELECT * FROM verification_records WHERE record_id = $1 ORDER BY id', [id]),
     q<{ id: number; filename: string; size_bytes: number; uploaded_by: string; created_at: Date }>('SELECT * FROM attachments WHERE record_id = $1 ORDER BY id', [id]),
     q<{ id: number; suggestion: string; evidence_url: string | null; submitted_by: string; status: string; created_at: Date }>('SELECT * FROM corrections WHERE record_id = $1 ORDER BY id DESC', [id]),
+    q<{ id: number; quote: string; locator: string | null; context: string | null; review_status: string; verification_status: string; topics: string | null }>(`SELECT s.*,
+      (SELECT string_agg(t.name, ', ') FROM statement_topics x JOIN topics t ON t.id = x.topic_id WHERE x.statement_id = s.id) topics
+      FROM statements s WHERE record_id = $1 ORDER BY id`, [id]),
+    q<Topic>('SELECT * FROM topics ORDER BY kind, sort, name'),
   ]);
   const init = {
     ...r,
@@ -49,6 +54,32 @@ export default async function RecordPage({ params, searchParams }: { params: Pro
         <li key={f.id}><b>v{i + 1}</b> <a href={`/files/${f.id}`} target="_blank">{f.filename}</a> <span className="meta">({Math.ceil(f.size_bytes / 1024)} KB, {f.uploaded_by}, {day(f.created_at)})</span></li>
       ))}</ul>
       <AttachForm id={id} />
+
+      <h2>Statements (exact quotes)</h2>
+      {!statements.length && <p className="meta">No statements yet.</p>}
+      {statements.map((st) => (
+        <div key={st.id} style={{ marginBottom: 10 }}>
+          <blockquote>“{st.quote}”</blockquote>
+          <div className="meta"><span className={`badge ${st.review_status}`}>{st.review_status}</span>
+            <span className={`badge ${st.verification_status}`}>{VERIFICATION_LABELS[st.verification_status]}</span>
+            {st.locator && <span>{st.locator}</span>}<span>{st.topics ?? 'no topic'}</span></div>
+          {st.context && <div className="meta">Context: {st.context}</div>}
+        </div>
+      ))}
+      <p className="meta">Editors approve statements at <a href="/admin/statements">Statements</a>.</p>
+      <form action={addStatement} style={{ display: 'grid', gap: 8, maxWidth: 640 }}>
+        <input type="hidden" name="record_id" value={id} />
+        <label>Exact words, copied from the source (never paraphrase)<textarea name="quote" required rows={3} /></label>
+        <div className="grid2">
+          <label>Where (paragraph no., page, or 12:34)<input name="locator" /></label>
+          <label>Context (neutral, optional)<input name="context" /></label>
+        </div>
+        <fieldset className="row" style={{ border: '1px solid var(--line)', borderRadius: 6 }}>
+          <legend className="meta">Topics</legend>
+          {allTopics.map((t) => <label key={t.id} className="row" style={{ width: 'auto' }}><input type="checkbox" name="topic_id" value={t.id} style={{ width: 'auto' }} /> {t.name}</label>)}
+        </fieldset>
+        <button>Add statement (pending)</button>
+      </form>
 
       <h2>Corrections</h2>
       {corrections.map((c) => (

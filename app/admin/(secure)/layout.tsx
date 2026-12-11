@@ -15,6 +15,9 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           <Link href="/admin?status=approved">Approved</Link>
           <Link href="/admin?status=rejected">Rejected</Link>
           <Link href="/admin/new">+ Add record</Link>
+          <Link href="/admin/statements">Statements</Link>
+          <Link href="/admin/timeline">Timeline</Link>
+          <Link href="/admin/topics">Topics</Link>
           <Link href="/admin/tips">Tips</Link>
           {can(user, 'editor') && <Link href="/admin/corrections">Corrections</Link>}
           {can(user, 'admin') && <Link href="/admin/team">Team</Link>}

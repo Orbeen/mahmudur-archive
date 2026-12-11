@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { q, PUBLIC_WHERE, type RecordRow } from '@/lib/db';
+import { q, PUBLIC_WHERE, type RecordRow, type Topic } from '@/lib/db';
 import { buildWhere, type Filters } from '@/lib/search';
 import { TYPE_LABELS, LANG_LABELS, VERIFICATION_LABELS, formatDate } from '@/lib/labels';
 
@@ -11,13 +11,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<Fil
   const page = Math.max(1, Number(sp.page) || 1);
   const { sql, params } = buildWhere(sp);
 
-  const [rows, [{ total }], counts, years, outlets] = await Promise.all([
+  const [rows, [{ total }], counts, years, outlets, topics] = await Promise.all([
     q<RecordRow>(`SELECT * FROM records WHERE ${sql}
       ORDER BY published_date DESC NULLS LAST, id DESC LIMIT ${PAGE_SIZE} OFFSET ${(page - 1) * PAGE_SIZE}`, params),
     q<{ total: number }>(`SELECT count(*)::int AS total FROM records WHERE ${sql}`, params),
     q<{ record_type: string; n: number }>(`SELECT record_type, count(*)::int n FROM records WHERE ${PUBLIC_WHERE} GROUP BY 1 ORDER BY 2 DESC`),
     q<{ y: number }>(`SELECT DISTINCT EXTRACT(YEAR FROM published_date)::int y FROM records WHERE ${PUBLIC_WHERE} AND published_date IS NOT NULL ORDER BY 1 DESC`),
     q<{ outlet: string }>(`SELECT DISTINCT outlet FROM records WHERE ${PUBLIC_WHERE} AND outlet IS NOT NULL ORDER BY 1`),
+    q<Topic>('SELECT * FROM topics ORDER BY kind, sort, name'),
   ]);
 
   const qs = (extra: Record<string, string | number>) => {
@@ -48,6 +49,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<Fil
             <option value="">All outlets</option>
             {outlets.map((o) => <option key={o.outlet} value={o.outlet}>{o.outlet}</option>)}
           </select>
+          <select name="topic" defaultValue={sp.topic ?? ''}>
+            <option value="">সব বিষয় / All topics</option>
+            {topics.map((t) => <option key={t.id} value={t.slug}>{t.name}</option>)}
+          </select>
           <button type="submit">Search</button>
         </div>
         <div className="counts">
@@ -58,6 +63,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<Fil
           ))}
         </div>
       </form>
+
+      <section className="home-topics">
+        <h2>বিষয় অনুযায়ী দেখুন <Link href="/topics" className="small">সব বিষয় →</Link></h2>
+        <div className="counts">
+          {topics.map((t) => <Link key={t.id} href={`/topic/${t.slug}`}>{t.name}</Link>)}
+        </div>
+      </section>
 
       <p className="meta">
         <span>{total} records</span>

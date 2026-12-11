@@ -79,7 +79,11 @@ export async function saveRecord(_: unknown, form: FormData) {
   const fileDup = await fileDupError(uploads);
   if (fileDup) return { error: fileDup };
   if (!sources.length && !uploads.length && !had.length) return { error: 'Add at least one source URL or upload the document.' };
-  const topics = String(form.get('topics') ?? '').split(',').map((t) => t.trim()).filter(Boolean);
+  const topics = String(form.get('topics') ?? '').split(',').map((t) => t.trim().normalize('NFC')).filter(Boolean);
+  // Topics are a controlled list (admins add new ones at /admin/topics).
+  const { rows: known } = await pool.query<{ id: number; name: string }>('SELECT id, name FROM topics WHERE name = ANY($1)', [topics]);
+  const unknown = topics.filter((t) => !known.some((k) => k.name === t));
+  if (unknown.length) return { error: `Unknown topic: ${unknown.join(', ')}. Use a name from the topic list (/admin/topics).` };
 
   const c = await pool.connect();
   let recId = id;
@@ -95,10 +99,7 @@ export async function saveRecord(_: unknown, form: FormData) {
     }
     for (const s of sources) await c.query('INSERT INTO sources (record_id, url, source_kind, evidence) VALUES ($1,$2,$3,$4)', [recId, s.url, s.kind, s.evidence]);
     for (const u of uploads) await c.query('INSERT INTO attachments (record_id, blob_url, filename, size_bytes, uploaded_by, sha256) VALUES ($1,$2,$3,$4,$5,$6)', [recId, u.url, u.name, u.size, user.email, u.sha256 ?? null]);
-    for (const t of topics) {
-      const { rows } = await c.query('INSERT INTO topics (name) VALUES ($1) ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name RETURNING id', [t]);
-      await c.query('INSERT INTO record_topics VALUES ($1,$2) ON CONFLICT DO NOTHING', [recId, rows[0].id]);
-    }
+    for (const t of known) await c.query('INSERT INTO record_topics VALUES ($1,$2) ON CONFLICT DO NOTHING', [recId, t.id]);
     const note = String(form.get('note') ?? '').trim();
     if (note) await c.query('INSERT INTO research_notes (record_id, note) VALUES ($1,$2)', [recId, note]);
     await c.query('INSERT INTO verification_records (record_id, status, note, checked_by) VALUES ($1,$2,$3,$4)',
@@ -199,4 +200,99 @@ export async function addMember(form: FormData) {
     `INSERT INTO team_members (email, status, role, decided_at) VALUES ($1, 'approved', $2, now())
      ON CONFLICT (email) DO UPDATE SET status = 'approved', role = $2, decided_at = now()`, [email, role]);
   revalidatePath('/admin/team');
+}
+
+// ---------- Topics (controlled list; admins add) ----------
+
+export async function addTopic(form: FormData) {
+  await requireUser('admin');
+  const name = String(form.get('name') ?? '').trim().normalize('NFC');
+  const name_en = String(form.get('name_en') ?? '').trim() || null;
+  const slug = String(form.get('slug') ?? '').trim().toLowerCase();
+  const kind = String(form.get('kind'));
+  if (!name || !/^[a-z0-9-]+$/.test(slug) || !['topic', 'person', 'org'].includes(kind)) throw new Error('Name, slug (a-z, 0-9, -) and kind are required');
+  await pool.query('INSERT INTO topics (name, name_en, slug, kind) VALUES ($1,$2,$3,$4)', [name, name_en, slug, kind]);
+  revalidatePath('/admin/topics');
+}
+
+// ---------- Statements (exact quotes) ----------
+
+const PUB = ['verified', 'partially_verified'];
+
+export async function addStatement(form: FormData) {
+  const user = await requireUser();
+  const recordId = Number(form.get('record_id'));
+  const quote = String(form.get('quote') ?? '').trim().normalize('NFC');
+  const locator = String(form.get('locator') ?? '').trim() || null;
+  const context = String(form.get('context') ?? '').trim().normalize('NFC') || null;
+  const topicIds = form.getAll('topic_id').map(Number).filter(Number.isInteger);
+  if (!quote) throw new Error('Quote is required');
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    const { rows } = await c.query(`INSERT INTO statements (record_id, quote, locator, context, added_by) VALUES ($1,$2,$3,$4,$5)
+      ON CONFLICT (record_id, md5(quote)) DO NOTHING RETURNING id`, [recordId, quote, locator, context, user.email]);
+    if (rows[0]) for (const t of topicIds) await c.query('INSERT INTO statement_topics VALUES ($1,$2) ON CONFLICT DO NOTHING', [rows[0].id, t]);
+    await c.query('COMMIT');
+  } catch (e) { await c.query('ROLLBACK'); throw e; } finally { c.release(); }
+  revalidatePath(`/admin/record/${recordId}`);
+}
+
+// Editors approve as verified / partially verified, or reject.
+export async function setStatementReview(form: FormData) {
+  await requireUser('editor');
+  const id = Number(form.get('id'));
+  const decision = String(form.get('decision'));
+  if (PUB.includes(decision)) await pool.query(`UPDATE statements SET review_status = 'approved', verification_status = $1, updated_at = now() WHERE id = $2`, [decision, id]);
+  else if (decision === 'rejected' || decision === 'pending') await pool.query('UPDATE statements SET review_status = $1, updated_at = now() WHERE id = $2', [decision, id]);
+  else throw new Error('bad decision');
+  revalidatePath('/admin/statements');
+}
+
+export async function deleteStatement(form: FormData) {
+  await requireUser('editor');
+  await pool.query('DELETE FROM statements WHERE id = $1', [Number(form.get('id'))]);
+  revalidatePath('/admin/statements');
+}
+
+// ---------- Timeline ----------
+
+export async function addTimelineEvent(form: FormData) {
+  const user = await requireUser();
+  const date = String(form.get('event_date') ?? '');
+  const precision = String(form.get('date_precision') ?? 'day');
+  const title = String(form.get('title') ?? '').trim().normalize('NFC');
+  const description = String(form.get('description') ?? '').trim().normalize('NFC') || null;
+  const category = String(form.get('category') ?? 'career');
+  const sources = String(form.get('sources') ?? '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+    const [url, ...ev] = l.split('|').map((x) => x.trim());
+    return { url, evidence: ev.join(' | ') || null };
+  });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !title || !['day', 'month', 'year'].includes(precision)) throw new Error('Date and title are required');
+  if (!sources.length || sources.some((s) => !/^https?:\/\//.test(s.url))) throw new Error('At least one source URL is required');
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    const { rows } = await c.query(`INSERT INTO timeline_events (event_date, date_precision, title, description, category, added_by)
+      VALUES ($1,$2,$3,$4,$5,$6) RETURNING id`, [date, precision, title, description, category, user.email]);
+    for (const s of sources) await c.query('INSERT INTO timeline_sources (event_id, url, evidence) VALUES ($1,$2,$3)', [rows[0].id, s.url, s.evidence]);
+    await c.query('COMMIT');
+  } catch (e) { await c.query('ROLLBACK'); throw e; } finally { c.release(); }
+  revalidatePath('/admin/timeline');
+}
+
+export async function setTimelineReview(form: FormData) {
+  await requireUser('editor');
+  const id = Number(form.get('id'));
+  const decision = String(form.get('decision'));
+  if (PUB.includes(decision)) await pool.query(`UPDATE timeline_events SET review_status = 'approved', verification_status = $1, updated_at = now() WHERE id = $2`, [decision, id]);
+  else if (decision === 'rejected' || decision === 'pending') await pool.query('UPDATE timeline_events SET review_status = $1, updated_at = now() WHERE id = $2', [decision, id]);
+  else throw new Error('bad decision');
+  revalidatePath('/admin/timeline');
+}
+
+export async function deleteTimelineEvent(form: FormData) {
+  await requireUser('editor');
+  await pool.query('DELETE FROM timeline_events WHERE id = $1', [Number(form.get('id'))]);
+  revalidatePath('/admin/timeline');
 }

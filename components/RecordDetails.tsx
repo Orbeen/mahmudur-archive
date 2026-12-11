@@ -4,9 +4,8 @@ import { TYPE_LABELS, VERIFICATION_LABELS, LANG_LABELS, formatDate } from '@/lib
 type Source = { id: number; url: string; source_kind: string; evidence: string | null; accessed_at: Date };
 
 export async function RecordDetails({ record: r }: { record: RecordRow }) {
-  const [sources, topics, transcripts] = await Promise.all([
+  const [sources, transcripts] = await Promise.all([
     q<Source>('SELECT * FROM sources WHERE record_id = $1 ORDER BY id', [r.id]),
-    q<{ name: string }>('SELECT t.name FROM record_topics rt JOIN topics t ON t.id = rt.topic_id WHERE rt.record_id = $1 ORDER BY 1', [r.id]),
     q<{ text: string; source_url: string }>('SELECT text, source_url FROM transcripts WHERE record_id = $1', [r.id]),
   ]);
   const fields: [string, React.ReactNode][] = [
@@ -25,7 +24,6 @@ export async function RecordDetails({ record: r }: { record: RecordRow }) {
     ['English title (translation)', r.title_en],
     ['Original link', r.url_original && <a href={r.url_original} target="_blank" rel="noopener noreferrer">{r.url_original}</a>],
     ['Archived copy', r.url_archive && <a href={r.url_archive} target="_blank" rel="noopener noreferrer">{r.url_archive}</a>],
-    ['Topics', topics.map((t) => t.name).join(', ') || null],
     ['Summary (from source)', r.summary],
   ];
   return (

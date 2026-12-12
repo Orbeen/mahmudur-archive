@@ -12,7 +12,7 @@ export function buildWhere(f: Filters) {
   const add = (sql: string, v: unknown) => { params.push(v); where.push(sql.replace('?', '$' + params.length)); };
   // Every word must match somewhere (any order); records with more words in the title rank first.
   const words = (f.q ?? '').normalize('NFC').split(/\s+/).filter(Boolean).slice(0, 6);
-  let rank = '0';
+  let rank = ''; // empty when there are no words: a bare 0 in ORDER BY is a column position and makes Postgres fail
   for (const w of words) {
     params.push(`%${w}%`);
     const p = '$' + params.length;
